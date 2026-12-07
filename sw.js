@@ -1,5 +1,5 @@
 // Garde l'app disponible hors ligne (réseau d'abord, copie locale en secours).
-const CACHE = "chaussettes-v8";
+const CACHE = "chaussettes-v9";
 const SHELL = ["./", "./index.html", "./shop.html", "./shared.js", "./fredoka.woff2", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

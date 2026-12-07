@@ -125,3 +125,7 @@ const shopLink = name => {
   const slug = known ? known.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "") : "";
   return new URL(slug ? slug + "/" : "shop.html" + (name ? "?s=" + encodeURIComponent(name) : ""), location.href).href;
 };
+
+/* Icônes (dessinées, pour ne pas dépendre des flèches de la police) */
+const ICON_BACK = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_NEXT = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
