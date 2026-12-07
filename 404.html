@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique des Kangourous</title>
+<script>
+/* Rattrape les adresses abîmées (ex. /kangourou/kotia/&alias=…) et renvoie vers la bonne boutique */
+(function () {
+  var known = ["appaloosa","kotia","martin","gaspard","alice","louise","timo","hyla","boutique"];
+  var parts = location.pathname.toLowerCase().split("/").filter(Boolean);
+  var i = parts.indexOf("kangourou"), seg = i >= 0 ? (parts[i + 1] || "") : (parts[0] || "");
+  seg = seg.split("&")[0].split("?")[0];
+  var base = i >= 0 ? "/" + parts.slice(0, i + 1).join("/") + "/" : "/";
+  location.replace(base + (known.indexOf(seg) >= 0 ? seg + "/" : "boutique/"));
+})();
+</script>
+</head><body style="font-family:system-ui;text-align:center;padding:40px;background:#fff3d9">🦘 <a href="/kangourou/boutique/">Ouvrir la boutique des Kangourous</a></body></html>
