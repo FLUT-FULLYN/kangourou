@@ -28,6 +28,11 @@ header.top{position:sticky;top:0;z-index:5;background:var(--or);color:#fff;paddi
 .top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .top h1{font-size:20px;margin:0;flex:1;line-height:1.1;font-weight:600;text-shadow:1px 1px 0 rgba(42,26,14,.35)}
 .top h1 small{display:block;font-size:13.5px;font-weight:400;text-shadow:none;margin-top:2px}
+.scoutbtn{background:rgba(255,255,255,.2);border:1.5px solid #fff;color:#fff;border-radius:99px;height:40px;padding:0 12px;font-size:14.5px;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.scoutbar{display:flex;align-items:center;gap:12px;background:var(--ye);border:1.5px solid var(--ink);border-radius:var(--r);padding:12px 14px;margin:12px 0 0;box-shadow:var(--sh);text-decoration:none;color:var(--ink);font-weight:600}
+.scoutbar small{display:block;font-weight:400;font-size:13.5px}
+.scoutbar .ic{font-size:30px}
+.foot-scout{display:inline-block;margin-top:14px;border:1.5px solid var(--ink);border-radius:99px;padding:8px 16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:#fff}
 .cartbtn{position:relative;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:7px 11px;font-size:20px;box-shadow:var(--sh)}
 .cartbtn i{position:absolute;top:-8px;right:-8px;background:var(--pk);color:#fff;font-style:normal;font-size:13px;font-weight:600;min-width:22px;height:22px;line-height:20px;border-radius:99px;padding:0 5px;border:1px solid #fff}
 .back{display:inline-flex;align-items:center;gap:2px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;height:40px;padding:0 14px 0 8px;font-size:16px;font-weight:600;box-shadow:var(--sh);flex:none}
@@ -183,6 +188,7 @@ function demoRpc(fn, a) {           // même stockage que le mode démo de l'app
 /* ---------- état ---------- */
 const params = new URLSearchParams(location.search);
 const findScout = n => CONFIG.SCOUTS.find(s => norm(s) === norm(n)) || "";
+const SCOUT = (() => { const c = load("cs.code", ""), m = load("cs.me", ""); return c && m ? m : ""; })();
 const S = {
   seller: findScout(params.get("s") || "") || findScout(load("shop.seller", "")),
   cart: load("shop.cart", []), view: "shop", cat: 0, sheet: null, progress: null, err: "", sending: false, done: null,
@@ -204,6 +210,7 @@ function header(left) {
   return `<header class="top"><div class="top-in">
     ${left || ""}
     <h1>🦘 Boutique des ${esc(CONFIG.PATROUILLE.replace(/^les\s+/i, ""))}<small>Chaussettes Pom de Pin${DEMO ? " · DÉMO" : ""}</small></h1>
+    ${S.view === "shop" && !SCOUT ? `<a class="scoutbtn" href="./">🔒 Scouts</a>` : ""}
     ${S.view === "shop" ? `<button class="cartbtn" data-action="toCart" aria-label="Panier">🧺${n ? `<i>${n}</i>` : ""}</button>` : ""}
   </div></header>`;
 }
@@ -212,7 +219,8 @@ const footer = () => `<footer>
   Vente organisée par les ${esc(CONFIG.UNITE)}, patrouille des ${esc(CONFIG.PATROUILLE.replace(/^les\s+/i, ""))}, au profit de ses activités scoutes.<br>
   Responsable : ${esc(CONFIG.RESPONSABLE)}<br>
   Chaussettes et photos © Pom de Pin, avec leur accord.<br>
-  Vos coordonnées servent uniquement à vous livrer et sont effacées après l'opération.
+  Vos coordonnées servent uniquement à vous livrer et sont effacées après l'opération.<br>
+  <a class="foot-scout" href="./">🦘 Je suis scout des Kangourous</a>
 </footer>`;
 function render() {
   const app = $("#app");
@@ -249,6 +257,7 @@ function heroHTML() {
 function viewShop() {
   const c = CATALOGUE[S.cat];
   return `<main class="wrap">
+    ${SCOUT ? `<a class="scoutbar" href="./"><span class="ic">🦘</span><span class="grow">Salut ${esc(SCOUT)} ! Ouvrir mon espace scout<small>Mes ventes, la course, encoder une vente</small></span>${ICON_NEXT}</a>` : ""}
     ${heroHTML()}
     <div class="scrollx" id="cats">${CATALOGUE.map((k, i) => `<button class="chip ${S.cat === i ? "on" : ""}" data-action="cat" data-i="${i}">${esc(k.court)}</button>`).join("")}</div>
     <div class="catname">${esc(c.cat)}<span>${eur(c.prix)}</span></div>
