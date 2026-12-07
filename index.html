@@ -146,6 +146,14 @@ label.f{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
 .item.has{background:var(--ye2)}
 .item .t{display:flex;gap:12px;align-items:center}
 .dot{width:30px;height:30px;border-radius:50%;flex:none;border:1.5px solid rgba(42,26,14,.25);display:grid;place-items:center;font-size:16px}
+.item .ph{width:54px;height:92px;object-fit:cover;border-radius:12px;background:#f3f2f0;flex:none}
+.item .sw8{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:4px}
+.line .ph{width:34px;height:58px;object-fit:cover;border-radius:8px;background:#f3f2f0;flex:none}
+.shopbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bl2);border:1.5px solid #b9dcff;border-radius:var(--r);padding:12px 14px;margin:12px 0 0;font-weight:600;font-size:16px}
+.shopbtn .ic{font-size:28px}
+.shopbtn small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.badge.web{background:var(--bl2)}
+.order.new{box-shadow:0 0 0 3px var(--bl),var(--shs)}
 .item .nm{font-weight:600;font-size:17px;line-height:1.15}
 .item .sub{font-size:14px;color:var(--mut);margin-top:2px}
 .item .pr{font-weight:600;color:var(--ink)}
@@ -244,120 +252,8 @@ a{color:var(--ink)}
 <body>
 <div id="app"></div>
 <div id="print"></div>
+<script src="shared.js"></script>
 <script>
-/* =====================================================================
-   CONFIGURATION — à compléter (voir README)
-   ===================================================================== */
-const CONFIG = {
-  SUPABASE_URL: "https://bnczxupdzfqthsewttfm.supabase.co",
-  SUPABASE_KEY: "sb_publishable_MmBLHEnypxvMt71GOae9wQ_X7IBKolh",
-  PATROUILLE: "Les Kangourous",
-  OPERATION: "Opération chaussettes",
-  MIN_PAR_SCOUT: 20,         // minimum de paires par scout (le challenge)
-  NB_SCOUTS: 8,              // pour l'objectif de la patrouille (8 × 20 = 160)
-  SCOUTS: ["Appaloosa", "Kotia", "Martin", "Gaspard", "Alice", "Louise", "Timo", "Hyla"],  // Appaloosa = CP
-  IBAN: "",                  // ex. "BE12 3456 7890 1234" → affiché pour les virements
-  BENEFICIAIRE: "",          // ex. "Unité scoute de …"
-};
-/* Sans URL : mode démo (données gardées sur ce téléphone uniquement, code « demo »). */
-
-/* =====================================================================
-   CATALOGUE Pom de Pin — collection 2026-2027
-   [référence, modèle, coloris, tailles (facultatif : sinon celles de la catégorie)]
-   ===================================================================== */
-const T2 = ["35-39", "40-45"], T40 = ["40-45"];
-const CATALOGUE = [
-  { cat: "Motifs", court: "🎨 Motifs", prix: 8.90, tailles: T2, items: [
-    ["G84-07","Rouge Amour","Rouge"], ["G85-15","Vert Pomme","Vert"],
-    ["V25-13","Feuilles de chêne","Bleu"], ["G90-13","Bleu Ciel","Bleu ciel chiné"],
-    ["V30-13","Chaud Lapin","Bleu"], ["V30-NO","Chaud Lapin","Marron chiné"],
-    ["G86-JP","Jaune Poussin","Jaune"], ["V24-13","À bicyclette","Bleu"],
-    ["V24-02","À bicyclette","Écru"], ["G87-05","Rose Bonbon","Rose"],
-    ["V12-YW","Petites fleurs","Rouge anémone"], ["H97-51","Orange","Orange"],
-    ["V98-02","Lignes Marin-Mouette","Écru"], ["V28-40","Bavard·e comme une Pie","Bleu azur"],
-    ["V86-52","Quartiers d'oranges","Fuchsia-Orange-Vert"], ["V23-VP","Mouton noir","Vert tendre"],
-    ["G89-M2","Bleu Nuit","Bleu marine chiné"], ["V27-13","Cœurs colorés","Bleu"],
-    ["V27-02","Cœurs colorés","Écru"], ["G88-G2","Gris Souris","Anthracite chiné"],
-    ["V05-07","4, 5, 6 Cueillir des cerises","Écru chiné"], ["H98-52","Fuchsia","Fuchsia"],
-  ]},
-  { cat: "Motifs enfants", court: "🧒 Enfants", prix: 7.90, tailles: ["30-34"], items: [
-    ["V05-07","4, 5, 6 Cueillir des cerises","Écru chiné"], ["V24-13","À bicyclette","Bleu"],
-    ["V28-40","Bavard·e comme une Pie","Bleu azur"], ["V27-02","Cœurs colorés","Écru"],
-    ["V98-02","Lignes Marin-Mouette","Écru"], ["V23-VP","Mouton noir","Vert tendre"],
-    ["G87-05","Rose Bonbon","Rose"], ["G84-07","Rouge Amour","Rouge"],
-  ]},
-  { cat: "Unies coton super renforcées", court: "⚫ Unies coton", prix: 8.90, tailles: T2, items: [
-    ["USR-19","Unie coton","Noir"], ["USR-NO","Unie coton","Brun",T40],
-    ["USR-18","Unie coton","Anthracite",T40], ["USR-F4","Unie coton","Écru chiné"],
-    ["USR-14","Unie coton","Bleu marine navy",T40],
-  ]},
-  { cat: "Losanges", court: "🔷 Losanges", prix: 8.90, tailles: T40, items: [
-    ["024-G4","Losanges","Anthracite/noir/gris"], ["024-20","Losanges","Brun/brun/brun"],
-    ["024-13","Losanges","Bleu/bleu/écru"], ["024-G2","Losanges","Gris/anthracite/écru"],
-    ["024-15","Losanges","Vert/vert/vert"], ["024-B9","Losanges","Beige/marron/écru"],
-    ["024-M2","Losanges","Bleu/bleu/bleu"],
-  ]},
-  { cat: "Croisillons", court: "✖️ Croisillons", prix: 9.90, tailles: T40, items: [
-    ["161-14","Croisillons","Bleu marine"], ["161-F3","Croisillons","Anthracite chiné"],
-  ]},
-  { cat: "Non comprimantes", court: "🫶 Non comprimantes", prix: 9.99, tailles: T40, items: [
-    ["119-G4","Non comprimantes","Anthracite chiné"], ["119-14","Non comprimantes","Bleu marine"],
-  ]},
-  { cat: "Invisibles en tactel", court: "👻 Invisibles", prix: 7.90, tailles: T2, items: [
-    ["174-19","Invisibles sous-cheville","Noir"], ["174-01","Invisibles sous-cheville","Blanc"],
-  ]},
-  { cat: "Sport Coolmax", court: "⚽ Sport", prix: 9.99, tailles: ["35-38","39-42","43-46"], items: [
-    ["SPO-19","Sport Coolmax","Noir"], ["SPO-01","Sport Coolmax","Blanc"],
-  ]},
-  { cat: "Randonnée & Nature", court: "🥾 Rando", prix: 12.90, tailles: T2, items: [
-    ["RAN-19","Randonnée & Nature","Noir",["40-45","46-48"]], ["RAN-14","Randonnée & Nature","Bleu"],
-    ["RAN-V8","Randonnée & Nature","Vert",T40],
-  ]},
-  { cat: "Unies laine", court: "🐑 Laine", prix: 11.90, tailles: T2, items: [
-    ["112-18","Uni laine","Anthracite"], ["112-11","Uni laine","Brun",T40], ["112-14","Uni laine","Bleu marine"],
-  ]},
-  { cat: "Laine Grand Froid", court: "🥶 Grand froid", prix: 14.99, tailles: T2, items: [
-    ["B10-18","Laine Grand Froid","Anthracite chiné"], ["B10-V8","Laine Grand Froid","Vert chiné",T40],
-  ]},
-  { cat: "Chaussettes de travail ultra-résistantes", court: "🔨 Travail", prix: 11.90, tailles: T40, items: [
-    ["TRA-19","Chaussettes de travail","Noir",["40-45","46-48"]], ["TRA-V8","Chaussettes de travail","Vert"],
-    ["TRA-14","Chaussettes de travail","Bleu"],
-  ]},
-  { cat: "Bottes Dames", court: "👢 Bottes dames", prix: 9.90, tailles: ["37-41"], items: [
-    ["H93-19","Bottes Dames","Noir"], ["H93-NO","Bottes Dames","Marron chiné"],
-  ]},
-  { cat: "Norvégiennes", court: "❄️ Norvégiennes", prix: 9.90, tailles: ["37-43"], items: [
-    ["NOR-02","Norvégiennes","Écru"],
-  ]},
-  { cat: "Chaussettes à paillettes", court: "✨ Paillettes", prix: 8.90, tailles: ["37-41"], items: [
-    ["LUR-40","Paillettes","Noir scintillant + bord argenté"], ["LUR-19","Paillettes","Noir-Argent"],
-    ["LUR-50","Paillettes","Gris-Argent"], ["LUR-12","Paillettes","Bordeaux-Argent"],
-    ["LUR-39","Paillettes","Bleu marine + étoiles argentées"],
-  ]},
-  { cat: "Collants opaques 50 deniers", court: "🦵 Collants", prix: 10.90, tailles: ["S-M","M-L","XL"], items: [
-    ["KHO-S1","Collants","Vieux rose"], ["KHO-99","Collants","Anis"], ["KHO-52","Collants","Fuchsia"],
-    ["KHO-51","Collants","Orange"], ["KHO-40","Collants","Canard"], ["KHO-39","Collants","Kaki"],
-    ["KHO-33","Collants","Mauve"], ["KHO-19","Collants","Noir"], ["KHO-18","Collants","Anthracite"],
-    ["KHO-14","Collants","Marine"], ["KHO-13","Collants","Bleu"], ["KHO-12","Collants","Brown"],
-    ["KHO-08","Collants","Bordeaux"], ["KHO-07","Collants","Rouge"], ["KHO-MO","Collants","Moutarde"],
-    ["KHO-VN","Collants","Violine"], ["KHO-PE","Collants","Pétroline"],
-  ]},
-  { cat: "Cocooning super chaud", court: "🛋️ Cocooning", prix: 19.99, tailles: ["35-45"], items: [
-    ["COC-02","Cocooning (taille unique)","Molletonné écru"],
-  ]},
-  { cat: "Chaussettes-pantoufles", court: "🏠 Pantoufles", prix: 9.90, tailles: ["30-35","36-41"], items: [
-    ["D26-C4","Chaussettes-pantoufles","Bleu ciel chiné/écru"],
-  ]},
-];
-
-/* Pastille de couleur approximative à partir du coloris (ordre = priorité) */
-const COULEURS = [["vieux rose","#c98a94"],["rouge anémone","#9e2d3c"],["bleu ciel","#9ec3e6"],["bleu azur","#3a8cc2"],
-  ["bleu marine","#1f2f55"],["marine","#1f2f55"],["navy","#1f2f55"],["bleu","#2d5aa8"],["vert tendre","#8fb996"],["anis","#c3d35a"],
-  ["vert","#3f8a4a"],["kaki","#6f6b3a"],["jaune","#f2c94c"],["moutarde","#c99a1e"],["fuchsia","#d6307a"],["orange","#ef7d22"],
-  ["rose","#f2a6c0"],["bordeaux","#7a1f2b"],["violine","#7d2a63"],["mauve","#b39ad6"],["canard","#1f6f78"],["pétroline","#1d5a6b"],
-  ["rouge","#cf3030"],["anthracite","#3e4146"],["gris","#9a9ea3"],["noir","#1b1b1b"],["blanc","#ffffff"],["écru","#efe7d2"],
-  ["beige","#d8c3a0"],["marron","#7a5236"],["brun","#6b4a2f"],["brown","#6b4a2f"]];
-const colorOf = c => { const s = (c || "").toLowerCase(); const m = COULEURS.find(([k]) => s.includes(k)); return m ? m[1] : "#ccc"; };
 
 /* =====================================================================
    Gamification : niveaux, trophées, messages
@@ -545,8 +441,18 @@ async function sync() {
     S.sync = "off"; renderStatus(); return;
   }
   syncing = false;
+  celebrateWeb();
   const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
   if (S.draft || S.done || typing) { renderStatus(); renderResults(); } else render();
+}
+/* Nouvelle commande arrivée par la boutique en ligne : on fête ça, puis on la marque comme vue */
+function celebrateWeb() {
+  const fresh = orders().filter(o => o.source === "web" && !o.seen && o.seller === S.me && !o._pending);
+  if (!fresh.length || S.draft || !S.me) return;
+  const p = fresh.reduce((s, o) => s + pairs(o), 0);
+  toast(fresh.length > 1 ? `🛒 ${fresh.length} commandes en ligne ! +${p} paires` : `🛒 Commande en ligne de ${fresh[0].customer} ! +${p} paire${p > 1 ? "s" : ""}`);
+  confetti(90); snd("boing"); buzz([30, 60, 30]);
+  fresh.forEach(o => commit({ ...clean(o), seen: true }));
 }
 function commit(o) {
   o.paid = !!o.pay_method;
@@ -676,6 +582,7 @@ function filtered() {
 function viewList() {
   const all = orders(), mine = all.filter(o => o.seller === S.me);
   return `${viewMe()}
+    ${CONFIG.BOUTIQUE ? `<button class="shopbtn" data-action="shareShop"><span class="ic">🛒</span><span class="grow">Partager ma boutique en ligne<small>Ta famille commande, ça compte pour toi !</small></span><span>›</span></button>` : ""}
     <div class="seg">
       <button class="${S.scope === "mine" ? "on" : ""}" data-action="scope" data-v="mine">Mes ventes (${mine.length})</button>
       <button class="${S.scope === "all" ? "on" : ""}" data-action="scope" data-v="all">Toute la patrouille (${all.length})</button>
@@ -702,14 +609,15 @@ function renderResults() {
   el.innerHTML = `
     <div class="summary"><span><b>${list.length}</b> client${list.length > 1 ? "s" : ""}</span>·<span><b>${p}</b> paire${p > 1 ? "s" : ""}</span>·<span><b>${eur(t)}</b></span>${due ? `·<span>à encaisser <b>${eur(due)}</b></span>` : ""}</div>
     ${list.map(o => `
-      <div class="card order" data-action="edit" data-id="${esc(o.id)}">
+      <div class="card order ${o.source === "web" && !o.seen ? "new" : ""}" data-action="edit" data-id="${esc(o.id)}">
         <div class="row"><div class="name grow">${esc(o.customer || o.address || "Client")}</div><div class="amt">${eur(o.total)}</div></div>
-        <div class="muted small">${esc([o.customer ? o.address : "", o.phone].filter(Boolean).join(" · "))}</div>
+        <div class="muted small">${esc([o.customer ? o.address : "", o.phone, o.email].filter(Boolean).join(" · "))}</div>
         <div class="small" style="margin-top:4px">🧦 ${esc((o.lines || []).map(l => (l.qte > 1 ? l.qte + "× " : "") + l.nom + " " + l.taille).join(", "))}</div>
         ${o.note ? `<div class="small muted" style="margin-top:4px">📝 ${esc(o.note)}</div>` : ""}
         <div class="badges">
           <button class="badge ${isPaid(o) ? "yes" : "no"}" data-action="payBadge" data-id="${esc(o.id)}">${isPaid(o) ? (o.pay_method === "virement" ? "📱 Virement ✓" : "💶 Payé ✓") : "💸 Pas payé"}</button>
           <button class="badge ${o.delivered ? "yes" : "nd"}" data-action="toggleDelivered" data-id="${esc(o.id)}">${o.delivered ? "📦 Livré ✓" : "📦 À livrer"}</button>
+          ${o.source === "web" ? `<span class="badge web">🛒 En ligne</span>` : ""}
           ${S.scope === "all" ? `<span class="badge who">${esc(o.seller)}</span>` : ""}
           ${o._pending ? `<span class="pend">⏳ en attente de réseau</span>` : ""}
         </div>
@@ -793,8 +701,8 @@ function itemHTML(c, it) {
   const sizes = it[3] || c.tailles, ref = it[0], n = cartCount(ref, c.cat);
   const inCart = S.draft.lines.filter(l => l.ref === ref && l.cat === c.cat);
   return `<div class="item ${n ? "has" : ""}">
-    <div class="t"><span class="dot" style="background:${colorOf(it[2])}">${n ? "" : ""}</span>
-      <div class="grow"><div class="nm">${esc(it[1])}</div><div class="sub">${esc(it[2])} · ${esc(ref)} · <span class="pr">${eur(c.prix)}</span></div></div></div>
+    <div class="t"><img class="ph" src="${photoOf(c.cat, ref)}" alt="" loading="lazy">
+      <div class="grow"><div class="nm">${esc(it[1])}</div><div class="sub"><span class="sw8" style="background:${colorOf(it[2])}"></span>${esc(it[2])}<br>${esc(ref)} · <span class="pr">${eur(c.prix)}</span></div></div></div>
     <div class="sz">${sizes.map(s => { const k = cartCount(ref, c.cat, s);
       return `<button class="${k ? "on" : ""}" data-action="add" data-c="${catIndex(c.cat)}" data-r="${esc(ref)}" data-s="${esc(s)}">${esc(s)}${k ? `<i>${k}</i>` : ""}</button>`; }).join("")}</div>
     ${inCart.length ? `<div class="incart">Dans le panier : ${inCart.map(l => `${l.qte}× ${esc(l.taille)} <button class="minus" data-action="sub" data-c="${catIndex(c.cat)}" data-r="${esc(ref)}" data-s="${esc(l.taille)}">− 1</button>`).join(" ")}</div>` : ""}
@@ -827,7 +735,7 @@ function recentStreets() {
 }
 function viewCheckout() {
   const d = S.draft, isNew = !orders().some(o => o.id === d.id), streets = recentStreets();
-  return header(`<button class="hbtn" data-action="toCatalog" aria-label="Retour">←</button>`,
+  return header(`<button class="hbtn" data-action="toCatalog" aria-label="Retour">‹</button>`,
       isNew ? "Nouvelle vente" : "Modifier la vente", "Étape 2/2 · Client et paiement")
     + `<main class="wrap">
       <div class="steps"><span class="on"></span><span class="on"></span></div>
@@ -835,7 +743,7 @@ function viewCheckout() {
       <div class="card">
         ${d.lines.map((l, i) => `
           <div class="line">
-            <span class="dot" style="background:${colorOf(l.coloris)};width:26px;height:26px"></span>
+            <img class="ph" src="${photoOf(l.cat, l.ref)}" alt="">
             <div class="grow"><div><b>${esc(l.nom)}</b> <span class="muted small">${esc(l.coloris)}</span></div>
               <div class="small muted">Taille <b style="color:var(--ink)">${esc(l.taille)}</b> · ${eur(l.prix)}</div></div>
             <div class="stepper"><button data-action="qte" data-i="${i}" data-d="-1">−</button><span>${l.qte}</span><button data-action="qte" data-i="${i}" data-d="1">+</button></div>
@@ -939,7 +847,7 @@ function bySeller(list) {
 }
 function viewRecap() {
   const list = orders();
-  const back = `<button class="btn ghost" data-action="tab" data-v="race" style="text-align:left;padding-left:2px">← La course</button>`;
+  const back = `<button class="btn ghost" data-action="tab" data-v="race" style="text-align:left;padding-left:2px">‹ La course</button>`;
   if (!list.length) return back + `<div class="empty"><span class="e">📋</span>Le récap apparaîtra dès la première vente.</div>`;
   const g = groupedOrder(list), sel = bySeller(list);
   const P = list.reduce((s, o) => s + pairs(o), 0), T = list.reduce((s, o) => s + Number(o.total || 0), 0),
@@ -1025,7 +933,7 @@ const A = {
   tab: d => { S.view = d.v; S.draft = null; S.done = null; persistDraft(); render(); scrollTo(0, 0); },
   who: () => { S.view = "who"; render(); },
   sound: () => { S.sound = !S.sound; save("cs.sound", S.sound); const y = scrollY; render(); scrollTo(0, y); if (S.sound) snd("pop"); },
-  pickMe: d => { S.me = d.n; save("cs.me", S.me); S.view = "list"; render(); },
+  pickMe: d => { S.me = d.n; save("cs.me", S.me); S.view = "list"; render(); celebrateWeb(); },
   logout: () => logout(),
   sync: () => sync(),
   scope: d => { S.scope = d.v; render(); },
@@ -1107,13 +1015,19 @@ const A = {
       ...g.map(l => [l.cat, l.ref, l.nom, l.coloris, l.taille, l.qte, num(l.prix), num(l.qte * l.prix)])]);
   },
   csvAll: () => {
-    const rows = [["Date", "Scout", "Client", "Adresse", "GSM", "Catégorie", "Référence", "Modèle", "Coloris", "Taille", "Quantité", "Prix unitaire", "Total ligne", "Total client", "Paiement", "Livré", "Remarque"]];
+    const rows = [["Date", "Scout", "Client", "Adresse", "GSM", "E-mail", "Origine", "Catégorie", "Référence", "Modèle", "Coloris", "Taille", "Quantité", "Prix unitaire", "Total ligne", "Total client", "Paiement", "Livré", "Remarque"]];
     for (const o of orders().slice().reverse()) for (const l of o.lines || [])
-      rows.push([(o.created_at || "").slice(0, 10), o.seller, o.customer, o.address, o.phone, l.cat, l.ref, l.nom, l.coloris, l.taille, l.qte, num(l.prix), num(l.qte * l.prix), num(o.total),
+      rows.push([(o.created_at || "").slice(0, 10), o.seller, o.customer, o.address, o.phone, o.email, o.source === "web" ? "boutique" : "app", l.cat, l.ref, l.nom, l.coloris, l.taille, l.qte, num(l.prix), num(l.qte * l.prix), num(o.total),
         o.pay_method === "cash" ? "cash" : o.pay_method === "virement" ? "virement" : "pas payé", o.delivered ? "oui" : "non", o.note]);
     download(`ventes-chaussettes-${today()}.csv`, rows);
   },
   printBags: () => printBags(),
+  shareShop: async () => {
+    const url = new URL("shop.html?s=" + encodeURIComponent(S.me), location.href).href;
+    const text = `Salut ! C'est ${S.me} 🦘 Je vends des chaussettes Pom de Pin pour ma patrouille scoute (les ${CONFIG.PATROUILLE.replace(/^les\s+/i, "")}). Si tu veux m'aider, commande ici, je te les apporte : ${url}`;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(text);
+  },
 };
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-action]"); if (!el) return;
@@ -1142,7 +1056,7 @@ document.addEventListener("submit", async e => {
   }
   if (f === "me") {
     const n = $("#me").value.trim(); if (!n) return;
-    S.me = n.charAt(0).toUpperCase() + n.slice(1); save("cs.me", S.me); S.view = "list"; render(); confetti(40); snd("boing");
+    S.me = n.charAt(0).toUpperCase() + n.slice(1); save("cs.me", S.me); S.view = "list"; render(); confetti(40); snd("boing"); celebrateWeb();
   }
 });
 
