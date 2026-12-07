@@ -315,7 +315,7 @@ function viewCart() {
 }
 function viewDone() {
   const d = S.done, who = d.seller;
-  const url = new URL("shop.html?s=" + encodeURIComponent(who), location.href).href;
+  const url = shopLink(who);
   const share = `J'ai commandé des chaussettes Pom de Pin pour soutenir ${who} et sa patrouille scoute 🦘🧦 Si ça te tente : ${url}`;
   return `<main class="wrap">
     <div class="done">

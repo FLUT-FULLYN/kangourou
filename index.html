@@ -1023,7 +1023,7 @@ const A = {
   },
   printBags: () => printBags(),
   shareShop: async () => {
-    const url = new URL("shop.html?s=" + encodeURIComponent(S.me), location.href).href;
+    const url = shopLink(S.me);
     const text = `Salut ! C'est ${S.me} 🦘 Je vends des chaussettes Pom de Pin pour ma patrouille scoute (les ${CONFIG.PATROUILLE.replace(/^les\s+/i, "")}). Si tu veux m'aider, commande ici, je te les apporte : ${url}`;
     if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     location.href = "https://wa.me/?text=" + encodeURIComponent(text);

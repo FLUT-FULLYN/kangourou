@@ -116,3 +116,10 @@ const colorOf = c => { const s = (c || "").toLowerCase(); const m = COULEURS.fin
 
 /* Photo d'un article (photos © Pom de Pin) */
 const photoOf = (cat, ref) => "photos/" + (cat === "Motifs enfants" ? "e-" : "") + (String(ref).startsWith("KHO") ? "KHO" : ref) + ".jpg";
+
+/* Lien court de la boutique d'un scout (ex. …/kangourou/kotia/) */
+const shopLink = name => {
+  const known = CONFIG.SCOUTS.find(s => s.toLowerCase() === String(name || "").toLowerCase());
+  const slug = known ? known.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "") : "";
+  return new URL(slug ? slug + "/" : "shop.html" + (name ? "?s=" + encodeURIComponent(name) : ""), location.href).href;
+};
