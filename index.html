@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff7a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kangourous">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<title>Les Kangourous · Opération chaussettes</title>
+<style>
+@font-face{font-family:"Fredoka";src:url("fredoka.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --ink:#2a1a0e; --sand:#fff3d9; --card:#fff; --mut:#7a6a5c; --line:#2a1a0e;
+  --or:#ff7a1a; --or2:#ffe2c9; --ye:#ffd23f; --ye2:#fff3bf; --gr:#1fb25a; --gr2:#d7f5e3;
+  --pk:#ff4f8b; --pk2:#ffe0eb; --bl:#3aa0ff; --bl2:#dcefff; --pu:#8b5cf6;
+  --r:18px; --sh:2px 2px 0 var(--ink); --sh2:1.5px 1.5px 0 var(--ink); --soft:#e6d5bd; --shs:0 3px 10px rgba(120,80,30,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font:400 16px/1.4 "Fredoka",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--sand);background-image:radial-gradient(#f3dcb0 1.3px,transparent 1.4px);background-size:22px 22px;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+b,strong{font-weight:600}
+.wrap{max-width:560px;margin:0 auto;padding:6px 14px calc(120px + env(safe-area-inset-bottom))}
+
+/* ---------- en-tête ---------- */
+header.top{position:sticky;top:0;z-index:5;background:var(--or);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;border-bottom:2px solid var(--ink);
+  background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:16px 16px}
+.top-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.top h1{font-size:21px;margin:0;flex:1;line-height:1.05;font-weight:600;text-shadow:1px 1px 0 rgba(42,26,14,.35);letter-spacing:.2px}
+.top h1 small{display:block;font-size:13.5px;font-weight:500;text-shadow:none;opacity:.95;margin-top:3px}
+.pill{font-size:13px;padding:6px 10px;border-radius:99px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap;font-weight:600;box-shadow:var(--sh2)}
+.pill.warn{background:var(--ye)}
+.pill.ic{padding:6px 8px}
+.hbtn{background:#fff;border:1.5px solid var(--ink);color:var(--ink);font-size:20px;line-height:1;width:38px;height:38px;border-radius:12px;box-shadow:var(--sh2);font-weight:600;flex:none}
+
+/* ---------- barre du bas ---------- */
+nav.tabs,.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px solid var(--soft);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:6}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.tab{background:none;border:2px solid transparent;padding:6px 4px;border-radius:14px;font-weight:600;color:var(--mut);font-size:14px;line-height:1.1}
+.tab span{display:block;font-size:22px;margin-bottom:2px}
+.tab.on{color:var(--ink);background:var(--ye2);border-color:transparent}
+.fab{background:var(--ye);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:12px 22px;font-weight:600;font-size:19px;box-shadow:var(--sh);transform:translateY(-10px);transition:transform .08s,box-shadow .08s}
+.fab:active,.btn:active,.go:active,.opt:active,.sz button:active{transform:translate(2px,2px);box-shadow:none}
+.fab:active{transform:translate(2px,-8px)}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;line-height:1.15}
+.bar .sum b{font-size:21px;display:block}
+.bar .sum span{font-size:14px;color:var(--mut)}
+.go{border:2px solid var(--ink);border-radius:16px;background:var(--gr);color:#fff;font-weight:600;font-size:18px;padding:12px 20px;box-shadow:var(--sh);text-shadow:1px 1px 0 rgba(0,0,0,.25)}
+.go:disabled{background:#d9d2c7;color:#fff;box-shadow:none;border-color:#b9ae9f}
+
+/* ---------- éléments ---------- */
+h2{font-size:24px;margin:16px 0 8px;font-weight:600}
+h3{font-size:17px;margin:24px 2px 8px;font-weight:600}
+.card{background:var(--card);border:1.5px solid var(--soft);border-radius:var(--r);padding:14px;margin:12px 0;box-shadow:var(--shs)}
+.muted{color:var(--mut)} .small{font-size:14px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1.5px solid var(--soft);border-radius:16px;padding:4px;margin:14px 0 10px;box-shadow:var(--shs)}
+.seg button{border:0;background:none;padding:9px;border-radius:12px;font-weight:600;color:var(--mut);font-size:15px}
+.seg button.on{background:var(--or);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid #d9c4a6;background:#fff;border-radius:99px;padding:7px 13px;font-size:14.5px;font-weight:600;white-space:nowrap;box-shadow:none}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scrollx{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;margin:0 -14px;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+input[type=text],input[type=tel],input[type=password],input[type=search],textarea{width:100%;border:1.5px solid #d9c4a6;background:#fff;border-radius:14px;padding:12px 14px;font-size:17px;outline:none;-webkit-appearance:none;font-weight:500}
+input:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or2)}
+input::placeholder,textarea::placeholder{color:#b3a596}
+textarea{min-height:56px;resize:vertical}
+label.f{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
+.btn{display:block;width:100%;border:2px solid var(--ink);border-radius:16px;padding:13px;font-weight:600;font-size:17px;background:var(--or);color:#fff;margin-top:14px;text-align:center;text-decoration:none;box-shadow:var(--sh);text-shadow:1px 1px 0 rgba(0,0,0,.2)}
+.btn.sec{background:#fff;color:var(--ink);text-shadow:none}
+.btn.ye{background:var(--ye);color:var(--ink);text-shadow:none}
+.btn.wa{background:#25d366;color:#fff}
+.btn.ghost{background:none;color:var(--mut);font-weight:600;border:0;box-shadow:none;text-shadow:none}
+.btn.danger{background:var(--pk2);color:#b3134d;text-shadow:none}
+.btn.big{padding:18px;font-size:21px}
+.btn:disabled{opacity:.5}
+.summary{display:flex;gap:6px;flex-wrap:wrap;font-size:14.5px;color:var(--mut);margin:6px 2px 0}
+.summary b{color:var(--ink)}
+.order{cursor:pointer}
+.order .name{font-weight:600;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.order .amt{font-weight:600;font-size:18px;white-space:nowrap}
+.badges{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.badge{border:1.5px solid transparent;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.badge.yes{background:var(--gr2)}
+.badge.no{background:var(--pk2)}
+.badge.nd{background:var(--ye2)}
+.badge.who{background:#f2ebe1;border:1.5px dashed #cdb79a}
+.pend{font-size:13px;color:#a35f00}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;font-size:17px}
+.empty .e{font-size:54px;display:block;margin-bottom:8px}
+
+/* ---------- progression perso ---------- */
+.me{background:linear-gradient(135deg,#fff 0%,#fff 60%,var(--ye2) 100%)}
+.me .lvl{display:flex;align-items:center;gap:12px}
+.me .av{font-size:36px;width:56px;height:56px;border-radius:18px;background:var(--ye2);display:grid;place-items:center;flex:none}
+.me .lt{font-size:13.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.me .ln{font-size:20px;font-weight:600;line-height:1.1}
+.me .pp{text-align:right;flex:none}
+.me .pp b{font-size:30px;line-height:1;display:block}
+.me .pp span{font-size:13px;color:var(--mut)}
+.gauge{position:relative;height:18px;border:0;border-radius:99px;background:#f4ece0;margin:14px 0 6px;overflow:visible}
+.gauge .fl{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--or) 0 10px,#ff9445 10px 20px);transition:width 1s cubic-bezier(.2,.9,.3,1.2);min-width:14px}
+.gauge.gold .fl{background:repeating-linear-gradient(-45deg,var(--gr) 0 10px,#3fd07a 10px 20px)}
+
+.gauge .mk em{position:absolute;top:-14px;left:-14px;font-style:normal;font-size:16px}
+.gtxt{font-size:15px;font-weight:600}
+.gtxt.ok{color:#11803f}
+
+/* ---------- course ---------- */
+.team{background:var(--bl2)}
+.racer{padding:12px 0;border-top:2px dashed #d8cbb8}
+.racer:first-child{border-top:0;padding-top:4px}
+.racer.mine{background:var(--ye2);margin:0 -14px;padding:12px 14px;border-top:0}
+.rh{display:flex;align-items:baseline;gap:8px}
+.rh .nm{font-weight:600;font-size:16.5px}
+.rh .tt{font-size:13px;color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rh .n{font-weight:600;font-size:20px}
+.track{position:relative;height:28px;margin-top:6px;background:repeating-linear-gradient(90deg,#f1e6d6 0 12px,#f8f1e7 12px 24px);border:0;border-radius:10px}
+.track .fl{position:absolute;left:0;top:0;bottom:0;background:var(--or2);border-radius:8px 0 0 8px}
+.track.ok .fl{background:var(--gr2)}
+.track .flag{position:absolute;top:-4px;font-size:22px;transform:translateX(-4px)}
+.track .flag::before{content:"";position:absolute;left:4px;top:4px;height:28px;border-left:1.5px dashed var(--ink)}
+.track .roo{position:absolute;top:-3px;font-size:26px;transform:translateX(-50%);transition:left 1s}
+.racer.mine .roo{animation:hop 1s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translate(-50%,0)}40%{transform:translate(-50%,-9px)}60%{transform:translate(-50%,-9px)}}
+.crown{font-size:15px}
+.trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tro{text-align:center;padding:10px 4px;border:1.5px solid var(--soft);border-radius:14px;background:#fff;box-shadow:var(--shs)}
+.tro .e{font-size:30px;line-height:1.1;display:block}
+.tro .t{font-size:12px;font-weight:600;line-height:1.15;display:block;margin-top:4px}
+.tro.off{background:#f1ebe2;box-shadow:none;border-style:dashed;border-color:#b9ae9f}
+.tro.off .e{filter:grayscale(1);opacity:.35}
+.tro.off .t{color:#a3968a}
+
+/* ---------- catalogue ---------- */
+.item{background:#fff;border:1.5px solid var(--soft);border-radius:var(--r);padding:12px;margin:12px 0;box-shadow:var(--shs)}
+.item.has{background:var(--ye2)}
+.item .t{display:flex;gap:12px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;flex:none;border:1.5px solid rgba(42,26,14,.25);display:grid;place-items:center;font-size:16px}
+.item .nm{font-weight:600;font-size:17px;line-height:1.15}
+.item .sub{font-size:14px;color:var(--mut);margin-top:2px}
+.item .pr{font-weight:600;color:var(--ink)}
+.sz{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.sz button{position:relative;flex:1;min-width:72px;max-width:150px;min-height:50px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-weight:600;font-size:18px;box-shadow:var(--sh2)}
+.sz button.on{background:var(--ye)}
+.sz button i{position:absolute;top:-11px;right:-9px;background:var(--pk);color:#fff;font-style:normal;font-size:14px;min-width:26px;height:26px;line-height:24px;border-radius:99px;padding:0 6px;border:1px solid #fff}
+.incart{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14.5px;font-weight:600;align-items:center}
+.minus{border:1.5px solid #d9c4a6;background:#fff;border-radius:99px;padding:3px 10px;font-weight:600;font-size:13.5px}
+.catname{font-size:15px;font-weight:600;margin:16px 2px 0;display:flex;justify-content:space-between}
+.catname span{background:var(--ink);color:#fff;border-radius:99px;padding:1px 10px;font-size:13.5px}
+
+/* ---------- panier, paiement ---------- */
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px dashed #e0d3c0}
+.line:first-child{border-top:0}
+.stepper{display:flex;align-items:center;border:1.5px solid #d9c4a6;border-radius:12px;overflow:hidden;flex:none;background:#fff}
+.stepper button{border:0;background:var(--ye2);width:38px;height:38px;font-size:21px;font-weight:600}
+.stepper span{min-width:30px;text-align:center;font-weight:600;font-size:17px}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:21px;padding-top:12px;border-top:1.5px solid var(--ink);margin-top:6px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid #d9c4a6;background:#fff;border-radius:14px;padding:12px 14px;font-weight:600;font-size:17px;box-shadow:var(--sh2)}
+.opt .ic{font-size:24px;width:30px;text-align:center}
+.opt.on{background:var(--gr2);border-color:var(--gr)}
+.opt.on.no{background:var(--pk2);border-color:var(--pk)}
+.iban{background:var(--bl2);border:0;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-weight:600}
+.sw{position:relative;width:56px;height:32px;border-radius:99px;border:1.5px solid var(--ink);background:#e9e0d3;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:.15s}
+.sw.on{background:var(--gr)} .sw.on::after{left:25px}
+.steps{display:flex;gap:6px;margin:14px 0 4px}
+.steps span{flex:1;height:6px;border-radius:99px;background:#eadfcd}
+.steps span.on{background:var(--or)}
+
+/* ---------- feuilles ---------- */
+.sheet-bg{position:fixed;inset:0;background:rgba(42,26,14,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--sand);width:100%;max-width:560px;border-radius:22px 22px 0 0;border:0;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet b.t{display:block;font-size:20px;margin-bottom:4px}
+
+/* ---------- écran vendu ---------- */
+.done{text-align:center;padding:24px 4px 6px}
+.done .roo{font-size:84px;display:block;animation:bigHop .9s ease-out}
+@keyframes bigHop{0%{transform:translateY(60px) scale(.5);opacity:0}50%{transform:translateY(-40px) scale(1.1);opacity:1}75%{transform:translateY(0) scale(.95)}100%{transform:none}}
+.done .boom{font-size:42px;font-weight:600;color:var(--or);margin:4px 0 6px;letter-spacing:1px;
+  text-shadow:2px 2px 0 rgba(42,26,14,.18);animation:wob .6s .3s ease-in-out}
+@keyframes wob{25%{transform:rotate(-6deg) scale(1.1)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-2deg)}}
+.cele{border:1.5px solid rgba(42,26,14,.15);border-radius:18px;padding:12px 14px;margin:12px 0;font-weight:600;font-size:17.5px;box-shadow:var(--shs);text-align:center;animation:pop .5s .5s both cubic-bezier(.2,.9,.3,1.4)}
+.cele small{display:block;font-weight:500;font-size:14.5px;margin-top:2px}
+.cele.ye{background:var(--ye)} .cele.gr{background:var(--gr2)} .cele.pk{background:var(--pk2)} .cele.bl{background:var(--bl2)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+
+/* ---------- récap ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kpi{background:#fff;border:1.5px solid var(--soft);border-radius:var(--r);padding:12px;box-shadow:var(--shs)}
+.kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;padding:6px 4px;border-bottom:1.5px solid var(--soft)}
+td{padding:8px 4px;border-bottom:1.5px dashed #e0d3c0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.cat td{background:var(--ye2);font-weight:600;font-size:14px}
+tfoot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns .btn{margin-top:10px;font-size:15px;padding:12px}
+
+/* ---------- divers ---------- */
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;font-weight:600;z-index:40;max-width:90vw;pointer-events:none;border:2px solid #fff}
+.login{max-width:420px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 20px 40px}
+.logo{font-size:90px;text-align:center;animation:hop2 1.4s ease-in-out infinite;line-height:1.1}
+@keyframes hop2{0%,100%{transform:translateY(0)}45%{transform:translateY(-22px) rotate(-4deg)}}
+.login h1{text-align:center;font-size:30px;margin:6px 0 2px;font-weight:600;color:var(--or);text-shadow:2px 2px 0 rgba(42,26,14,.18)}
+.err{color:#c4133f;font-size:15px;margin-top:8px;font-weight:600}
+a{color:var(--ink)}
+.plus1{position:fixed;z-index:60;pointer-events:none;font-weight:600;font-size:22px;color:var(--pk);text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff;animation:up .8s ease-out forwards}
+@keyframes up{to{transform:translate(-50%,-70px) scale(1.3);opacity:0}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i,.confetti b{position:absolute;top:-30px;animation:fall linear forwards}
+.confetti i{width:9px;height:14px;border-radius:3px}
+.confetti b{font-size:26px;font-weight:400}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#print{display:none}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff}
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-family:system-ui,sans-serif}
+  .bags{display:grid;grid-template-columns:1fr 1fr}
+  .bag{border:1px dashed #999;padding:10px 12px;break-inside:avoid;font-size:12.5px;line-height:1.35}
+  .bag h4{margin:0 0 2px;font-size:15px}
+  .bag .due{margin-top:6px;font-weight:800;font-size:14px}
+  .bag ul{margin:6px 0 0;padding-left:16px}
+  .ptitle{font-weight:600;font-size:16px;margin:0 0 8px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print"></div>
+<script>
+/* =====================================================================
+   CONFIGURATION — à compléter (voir README)
+   ===================================================================== */
+const CONFIG = {
+  SUPABASE_URL: "https://bnczxupdzfqthsewttfm.supabase.co",
+  SUPABASE_KEY: "sb_publishable_MmBLHEnypxvMt71GOae9wQ_X7IBKolh",
+  PATROUILLE: "Les Kangourous",
+  OPERATION: "Opération chaussettes",
+  MIN_PAR_SCOUT: 20,         // minimum de paires par scout (le challenge)
+  NB_SCOUTS: 8,              // pour l'objectif de la patrouille (8 × 20 = 160)
+  SCOUTS: ["Appaloosa", "Kotia", "Martin", "Gaspard", "Alice", "Louise", "Timo", "Hyla"],  // Appaloosa = CP
+  IBAN: "",                  // ex. "BE12 3456 7890 1234" → affiché pour les virements
+  BENEFICIAIRE: "",          // ex. "Unité scoute de …"
+};
+/* Sans URL : mode démo (données gardées sur ce téléphone uniquement, code « demo »). */
+
+/* =====================================================================
+   CATALOGUE Pom de Pin — collection 2026-2027
+   [référence, modèle, coloris, tailles (facultatif : sinon celles de la catégorie)]
+   ===================================================================== */
+const T2 = ["35-39", "40-45"], T40 = ["40-45"];
+const CATALOGUE = [
+  { cat: "Motifs", court: "🎨 Motifs", prix: 8.90, tailles: T2, items: [
+    ["G84-07","Rouge Amour","Rouge"], ["G85-15","Vert Pomme","Vert"],
+    ["V25-13","Feuilles de chêne","Bleu"], ["G90-13","Bleu Ciel","Bleu ciel chiné"],
+    ["V30-13","Chaud Lapin","Bleu"], ["V30-NO","Chaud Lapin","Marron chiné"],
+    ["G86-JP","Jaune Poussin","Jaune"], ["V24-13","À bicyclette","Bleu"],
+    ["V24-02","À bicyclette","Écru"], ["G87-05","Rose Bonbon","Rose"],
+    ["V12-YW","Petites fleurs","Rouge anémone"], ["H97-51","Orange","Orange"],
+    ["V98-02","Lignes Marin-Mouette","Écru"], ["V28-40","Bavard·e comme une Pie","Bleu azur"],
+    ["V86-52","Quartiers d'oranges","Fuchsia-Orange-Vert"], ["V23-VP","Mouton noir","Vert tendre"],
+    ["G89-M2","Bleu Nuit","Bleu marine chiné"], ["V27-13","Cœurs colorés","Bleu"],
+    ["V27-02","Cœurs colorés","Écru"], ["G88-G2","Gris Souris","Anthracite chiné"],
+    ["V05-07","4, 5, 6 Cueillir des cerises","Écru chiné"], ["H98-52","Fuchsia","Fuchsia"],
+  ]},
+  { cat: "Motifs enfants", court: "🧒 Enfants", prix: 7.90, tailles: ["30-34"], items: [
+    ["V05-07","4, 5, 6 Cueillir des cerises","Écru chiné"], ["V24-13","À bicyclette","Bleu"],
+    ["V28-40","Bavard·e comme une Pie","Bleu azur"], ["V27-02","Cœurs colorés","Écru"],
+    ["V98-02","Lignes Marin-Mouette","Écru"], ["V23-VP","Mouton noir","Vert tendre"],
+    ["G87-05","Rose Bonbon","Rose"], ["G84-07","Rouge Amour","Rouge"],
+  ]},
+  { cat: "Unies coton super renforcées", court: "⚫ Unies coton", prix: 8.90, tailles: T2, items: [
+    ["USR-19","Unie coton","Noir"], ["USR-NO","Unie coton","Brun",T40],
+    ["USR-18","Unie coton","Anthracite",T40], ["USR-F4","Unie coton","Écru chiné"],
+    ["USR-14","Unie coton","Bleu marine navy",T40],
+  ]},
+  { cat: "Losanges", court: "🔷 Losanges", prix: 8.90, tailles: T40, items: [
+    ["024-G4","Losanges","Anthracite/noir/gris"], ["024-20","Losanges","Brun/brun/brun"],
+    ["024-13","Losanges","Bleu/bleu/écru"], ["024-G2","Losanges","Gris/anthracite/écru"],
+    ["024-15","Losanges","Vert/vert/vert"], ["024-B9","Losanges","Beige/marron/écru"],
+    ["024-M2","Losanges","Bleu/bleu/bleu"],
+  ]},
+  { cat: "Croisillons", court: "✖️ Croisillons", prix: 9.90, tailles: T40, items: [
+    ["161-14","Croisillons","Bleu marine"], ["161-F3","Croisillons","Anthracite chiné"],
+  ]},
+  { cat: "Non comprimantes", court: "🫶 Non comprimantes", prix: 9.99, tailles: T40, items: [
+    ["119-G4","Non comprimantes","Anthracite chiné"], ["119-14","Non comprimantes","Bleu marine"],
+  ]},
+  { cat: "Invisibles en tactel", court: "👻 Invisibles", prix: 7.90, tailles: T2, items: [
+    ["174-19","Invisibles sous-cheville","Noir"], ["174-01","Invisibles sous-cheville","Blanc"],
+  ]},
+  { cat: "Sport Coolmax", court: "⚽ Sport", prix: 9.99, tailles: ["35-38","39-42","43-46"], items: [
+    ["SPO-19","Sport Coolmax","Noir"], ["SPO-01","Sport Coolmax","Blanc"],
+  ]},
+  { cat: "Randonnée & Nature", court: "🥾 Rando", prix: 12.90, tailles: T2, items: [
+    ["RAN-19","Randonnée & Nature","Noir",["40-45","46-48"]], ["RAN-14","Randonnée & Nature","Bleu"],
+    ["RAN-V8","Randonnée & Nature","Vert",T40],
+  ]},
+  { cat: "Unies laine", court: "🐑 Laine", prix: 11.90, tailles: T2, items: [
+    ["112-18","Uni laine","Anthracite"], ["112-11","Uni laine","Brun",T40], ["112-14","Uni laine","Bleu marine"],
+  ]},
+  { cat: "Laine Grand Froid", court: "🥶 Grand froid", prix: 14.99, tailles: T2, items: [
+    ["B10-18","Laine Grand Froid","Anthracite chiné"], ["B10-V8","Laine Grand Froid","Vert chiné",T40],
+  ]},
+  { cat: "Chaussettes de travail ultra-résistantes", court: "🔨 Travail", prix: 11.90, tailles: T40, items: [
+    ["TRA-19","Chaussettes de travail","Noir",["40-45","46-48"]], ["TRA-V8","Chaussettes de travail","Vert"],
+    ["TRA-14","Chaussettes de travail","Bleu"],
+  ]},
+  { cat: "Bottes Dames", court: "👢 Bottes dames", prix: 9.90, tailles: ["37-41"], items: [
+    ["H93-19","Bottes Dames","Noir"], ["H93-NO","Bottes Dames","Marron chiné"],
+  ]},
+  { cat: "Norvégiennes", court: "❄️ Norvégiennes", prix: 9.90, tailles: ["37-43"], items: [
+    ["NOR-02","Norvégiennes","Écru"],
+  ]},
+  { cat: "Chaussettes à paillettes", court: "✨ Paillettes", prix: 8.90, tailles: ["37-41"], items: [
+    ["LUR-40","Paillettes","Noir scintillant + bord argenté"], ["LUR-19","Paillettes","Noir-Argent"],
+    ["LUR-50","Paillettes","Gris-Argent"], ["LUR-12","Paillettes","Bordeaux-Argent"],
+    ["LUR-39","Paillettes","Bleu marine + étoiles argentées"],
+  ]},
+  { cat: "Collants opaques 50 deniers", court: "🦵 Collants", prix: 10.90, tailles: ["S-M","M-L","XL"], items: [
+    ["KHO-S1","Collants","Vieux rose"], ["KHO-99","Collants","Anis"], ["KHO-52","Collants","Fuchsia"],
+    ["KHO-51","Collants","Orange"], ["KHO-40","Collants","Canard"], ["KHO-39","Collants","Kaki"],
+    ["KHO-33","Collants","Mauve"], ["KHO-19","Collants","Noir"], ["KHO-18","Collants","Anthracite"],
+    ["KHO-14","Collants","Marine"], ["KHO-13","Collants","Bleu"], ["KHO-12","Collants","Brown"],
+    ["KHO-08","Collants","Bordeaux"], ["KHO-07","Collants","Rouge"], ["KHO-MO","Collants","Moutarde"],
+    ["KHO-VN","Collants","Violine"], ["KHO-PE","Collants","Pétroline"],
+  ]},
+  { cat: "Cocooning super chaud", court: "🛋️ Cocooning", prix: 19.99, tailles: ["35-45"], items: [
+    ["COC-02","Cocooning (taille unique)","Molletonné écru"],
+  ]},
+  { cat: "Chaussettes-pantoufles", court: "🏠 Pantoufles", prix: 9.90, tailles: ["30-35","36-41"], items: [
+    ["D26-C4","Chaussettes-pantoufles","Bleu ciel chiné/écru"],
+  ]},
+];
+
+/* Pastille de couleur approximative à partir du coloris (ordre = priorité) */
+const COULEURS = [["vieux rose","#c98a94"],["rouge anémone","#9e2d3c"],["bleu ciel","#9ec3e6"],["bleu azur","#3a8cc2"],
+  ["bleu marine","#1f2f55"],["marine","#1f2f55"],["navy","#1f2f55"],["bleu","#2d5aa8"],["vert tendre","#8fb996"],["anis","#c3d35a"],
+  ["vert","#3f8a4a"],["kaki","#6f6b3a"],["jaune","#f2c94c"],["moutarde","#c99a1e"],["fuchsia","#d6307a"],["orange","#ef7d22"],
+  ["rose","#f2a6c0"],["bordeaux","#7a1f2b"],["violine","#7d2a63"],["mauve","#b39ad6"],["canard","#1f6f78"],["pétroline","#1d5a6b"],
+  ["rouge","#cf3030"],["anthracite","#3e4146"],["gris","#9a9ea3"],["noir","#1b1b1b"],["blanc","#ffffff"],["écru","#efe7d2"],
+  ["beige","#d8c3a0"],["marron","#7a5236"],["brun","#6b4a2f"],["brown","#6b4a2f"]];
+const colorOf = c => { const s = (c || "").toLowerCase(); const m = COULEURS.find(([k]) => s.includes(k)); return m ? m[1] : "#ccc"; };
+
+/* =====================================================================
+   Gamification : niveaux, trophées, messages
+   ===================================================================== */
+const MIN = CONFIG.MIN_PAR_SCOUT;
+const NIVEAUX = [
+  [0,  "Œuf de kangourou", "🥚"],
+  [1,  "Bébé kangourou", "🍼"],
+  [6,  "Kangourou en short", "🩳"],
+  [12, "Kangourou sauteur", "🤸"],
+  [MIN, "Kangourou certifié", "✅"],
+  [Math.round(MIN * 1.5), "Super Kangourou", "🦸"],
+  [MIN * 2, "Kangourou boxeur", "🥊"],
+  [MIN * 3, "Roi du bush", "👑"],
+  [MIN * 4, "Légende des chaussettes", "🏆"],
+];
+const levelOf = p => { let i = 0; NIVEAUX.forEach((n, k) => { if (p >= n[0]) i = k; }); return i; };
+const TROPHEES = [
+  { e: "🎬", t: "Première vente", d: "Ta toute première vente", ok: s => s.n >= 1 },
+  { e: "🛒", t: "Gros panier", d: "5 paires chez un même client", ok: s => s.maxOrder >= 5 },
+  { e: "🔥", t: "En feu", d: "3 ventes le même jour", ok: s => s.maxDay >= 3 },
+  { e: "🏘️", t: "Roi de la rue", d: "4 clients dans la même rue", ok: s => s.maxStreet >= 4 },
+  { e: "💰", t: "Banquier", d: "5 clients qui ont payé", ok: s => s.paid >= 5 },
+  { e: "✅", t: "Minimum validé", d: MIN + " paires vendues", ok: s => s.p >= MIN },
+  { e: "🚀", t: "Fusée", d: "Le double du minimum", ok: s => s.p >= MIN * 2 },
+  { e: "👑", t: "Kangourou du jour", d: "Le plus de paires aujourd'hui", ok: s => s.kingToday },
+];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const BOOMS = ["BOING !", "VENDU !", "TROP FORT !", "BIM !", "YES !", "CARTON !", "ÇA SAUTE !"];
+const PLUS1 = ["+1 🧦", "Boing !", "Et hop !", "+1 !", "Yes !"];
+const EMPTY_LINES = ["Les chaussettes s'ennuient… 😴", "Aucune vente. Le kangourou attend 🦘", "Il fait froid aux pieds des voisins 🥶"];
+
+/* =====================================================================
+   Outils
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const eur = n => (Number(n) || 0).toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+  "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==="x"?r:(r&3|8)).toString(16); }));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const pairs = o => (o.lines || []).reduce((s, l) => s + (Number(l.qte) || 0), 0);
+const calcTotal = lines => Math.round((lines || []).reduce((s, l) => s + l.qte * l.prix, 0) * 100) / 100;
+const catIndex = c => { const i = CATALOGUE.findIndex(x => x.cat === c); return i < 0 ? 999 : i; };
+const SIZE_ORDER = ["30-34","30-35","35-38","35-39","36-41","37-41","37-43","39-42","40-45","43-46","46-48","35-45","S-M","M-L","XL"];
+const sizeIndex = t => { const i = SIZE_ORDER.indexOf(t); return i < 0 ? 99 : i; };
+const plural = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+const street = a => (a || "").replace(/[\s,]*\d+\s*[a-zA-Z]?(\s*(bte|bt|boîte|bus)\s*\w+)?\s*$/i, "").trim();
+const dayOf = iso => { const d = new Date(iso || Date.now()); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+let toastTimer;
+function toast(msg) {
+  let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 1800);
+}
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms || 12); } catch {} };
+
+/* ---------- effets : sons, confettis, +1 ---------- */
+let AC;
+function snd(kind) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const note = (f1, f2, t0, dur, type, vol) => {
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+      o.type = type || "sine"; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * .8);
+      g.gain.setValueAtTime(vol || .18, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .02);
+    };
+    if (kind === "pop") note(520, 980, 0, .12, "sine", .12);
+    if (kind === "boing") { note(140, 760, 0, .22, "triangle", .25); note(760, 260, .2, .3, "triangle", .18); }
+    if (kind === "fanfare") [523, 659, 784, 1047].forEach((f, i) => note(f, 0, i * .12, i === 3 ? .5 : .16, "square", .08));
+  } catch {}
+}
+function confetti(n) {
+  const box = document.createElement("div"); box.className = "confetti";
+  const cols = ["#ff7a1a", "#ffd23f", "#1fb25a", "#ff4f8b", "#3aa0ff", "#8b5cf6"], emo = ["🧦", "🦘", "⭐", "🧦"];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement(i % 7 === 0 ? "b" : "i");
+    if (el.tagName === "B") el.textContent = pick(emo); else el.style.background = cols[i % cols.length];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.setProperty("--dx", (Math.random() * 240 - 120) + "px");
+    el.style.setProperty("--r", (Math.random() * 900 - 450) + "deg");
+    el.style.animationDuration = (1.7 + Math.random() * 1.4) + "s";
+    el.style.animationDelay = (Math.random() * .4) + "s";
+    box.appendChild(el);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4000);
+}
+function plusOne(x, y) {
+  const el = document.createElement("div"); el.className = "plus1"; el.textContent = pick(PLUS1);
+  el.style.left = x + "px"; el.style.top = (y - 20) + "px"; el.style.transform = "translateX(-50%)";
+  document.body.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+
+/* =====================================================================
+   Données (Supabase via fonctions protégées par code, ou démo)
+   ===================================================================== */
+const DEMO = !CONFIG.SUPABASE_URL;
+async function rpc(fn, args) {
+  if (DEMO) return demoRpc(fn, args);
+  const headers = { "Content-Type": "application/json", apikey: CONFIG.SUPABASE_KEY };
+  if (CONFIG.SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + CONFIG.SUPABASE_KEY;
+  const r = await fetch(CONFIG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers, body: JSON.stringify(args) });
+  const txt = await r.text();
+  if (!r.ok) { let m = txt; try { m = JSON.parse(txt).message || txt; } catch {} const e = new Error(m); e.status = r.status; throw e; }
+  return txt ? JSON.parse(txt) : null;
+}
+function demoRpc(fn, a) {
+  const db = load("cs.demo.db", {});
+  const ok = a.p_code === "demo";
+  if (fn === "sales_check") return ok;
+  if (!ok) throw new Error("code invalide");
+  if (fn === "sales_list") return Object.values(db).sort((x, y) => y.created_at.localeCompare(x.created_at));
+  if (fn === "sales_save") { const o = { ...a.p_order, total: calcTotal(a.p_order.lines), paid: !!a.p_order.pay_method, updated_at: new Date().toISOString() };
+    o.created_at = db[o.id]?.created_at || o.created_at || new Date().toISOString(); db[o.id] = o; save("cs.demo.db", db); return o; }
+  if (fn === "sales_delete") { delete db[a.p_id]; save("cs.demo.db", db); return null; }
+}
+
+/* =====================================================================
+   État
+   ===================================================================== */
+const S = {
+  code: load("cs.code", ""),
+  me: load("cs.me", ""),
+  server: load("cs.cache", []),
+  pending: load("cs.pending", {}),
+  draft: load("cs.draft", null),
+  sound: load("cs.sound", true),
+  view: "list", scope: "mine", filter: "all", search: "",
+  cat: 0, csearch: "", done: null, cele: null, paySheet: null,
+  sync: "idle", lastSync: null, loginErr: "",
+};
+const persistDraft = () => save("cs.draft", S.draft);
+function orders() {
+  const m = new Map(S.server.map(o => [o.id, o]));
+  for (const [id, p] of Object.entries(S.pending)) { if (p._deleted) m.delete(id); else m.set(id, { ...p, _pending: true }); }
+  return [...m.values()].map(o => ({ ...o, pay_method: o.pay_method || (o.paid ? "cash" : null) }))
+    .sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+}
+const sellers = () => [...new Set(orders().map(o => o.seller).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+const isPaid = o => !!o.pay_method;
+const clean = o => { const { _pending, ...c } = o; return JSON.parse(JSON.stringify(c)); };
+
+/* Statistiques d'un scout (pour niveaux, trophées, course) */
+function statsAll(list) {
+  list = list || orders();
+  const names = new Set([...CONFIG.SCOUTS, ...list.map(o => o.seller), S.me].filter(Boolean));
+  const today = dayOf(), todayP = {};
+  list.forEach(o => { if (dayOf(o.created_at) === today) todayP[o.seller] = (todayP[o.seller] || 0) + pairs(o); });
+  const best = Math.max(0, ...Object.values(todayP));
+  const out = {};
+  names.forEach(n => {
+    const mine = list.filter(o => o.seller === n), days = {}, streets = {};
+    mine.forEach(o => { const d = dayOf(o.created_at); days[d] = (days[d] || 0) + 1;
+      const st = norm(street(o.address)); if (st) streets[st] = (streets[st] || 0) + 1; });
+    out[n] = { name: n, n: mine.length, p: mine.reduce((s, o) => s + pairs(o), 0),
+      maxOrder: Math.max(0, ...mine.map(pairs)), maxDay: Math.max(0, ...Object.values(days)),
+      maxStreet: Math.max(0, ...Object.values(streets)), paid: mine.filter(isPaid).length,
+      kingToday: best > 0 && todayP[n] === best };
+  });
+  return out;
+}
+const ranking = st => Object.values(st).sort((a, b) => b.p - a.p || a.name.localeCompare(b.name, "fr"));
+
+let syncing = false;
+async function sync() {
+  if (!S.code || syncing) return;
+  syncing = true; S.sync = "busy"; renderStatus();
+  try {
+    for (const [id, p] of Object.entries({ ...S.pending })) {
+      if (p._deleted) await rpc("sales_delete", { p_code: S.code, p_id: id });
+      else await rpc("sales_save", { p_code: S.code, p_order: clean(p) });
+      if (S.pending[id] === p) delete S.pending[id];
+      save("cs.pending", S.pending);
+    }
+    S.server = await rpc("sales_list", { p_code: S.code }) || [];
+    save("cs.cache", S.server);
+    S.sync = "ok"; S.lastSync = new Date();
+  } catch (e) {
+    syncing = false;
+    if (/code invalide/i.test(e.message)) { logout("Le code secret a changé. Demande le nouveau à ton CP."); return; }
+    S.sync = "off"; renderStatus(); return;
+  }
+  syncing = false;
+  const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if (S.draft || S.done || typing) { renderStatus(); renderResults(); } else render();
+}
+function commit(o) {
+  o.paid = !!o.pay_method;
+  o.total = calcTotal(o.lines);
+  o.updated_at = new Date().toISOString();
+  S.pending[o.id] = o; save("cs.pending", S.pending);
+  sync();
+}
+function removeOrder(id) { S.pending[id] = { _deleted: true }; save("cs.pending", S.pending); sync(); }
+function logout(msg) { S.code = ""; save("cs.code", ""); S.loginErr = msg || ""; render(); }
+setInterval(sync, 30000);
+addEventListener("online", sync);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+
+/* =====================================================================
+   Rendu général
+   ===================================================================== */
+function header(left, title, sub) {
+  return `<header class="top"><div class="top-in">
+    ${left || ""}
+    <h1>${title}<small>${esc(sub)}${DEMO ? " · DÉMO" : ""}</small></h1>
+    <span id="status"></span>
+    <button class="pill ic" data-action="sound" aria-label="Son">${S.sound ? "🔊" : "🔇"}</button>
+    ${left ? "" : `<button class="pill" data-action="who">${NIVEAUX[levelOf(statsAll()[S.me]?.p || 0)][2]} ${esc(S.me)}</button>`}
+  </div></header>`;
+}
+const mainHeader = () => header("", "🦘 " + esc(CONFIG.PATROUILLE), CONFIG.OPERATION + " 🧦");
+function render() {
+  const app = $("#app");
+  if (!S.code) { app.innerHTML = viewLogin(); return; }
+  if (!S.me || S.view === "who") { app.innerHTML = viewWho(); return; }
+  if (S.done) { app.innerHTML = viewDone(); renderStatus(); animateGauges(); return; }
+  if (S.draft) { app.innerHTML = S.draft.step === 1 ? viewCatalog() : viewCheckout(); renderStatus(); if (S.draft.step === 1) renderItems(); return; }
+  const v = S.view;
+  app.innerHTML = mainHeader()
+    + `<main class="wrap">${v === "recap" ? viewRecap() : v === "race" ? viewRace() : viewList()}</main>
+    <nav class="tabs"><div class="tabs-in">
+      <button class="tab ${v === "list" ? "on" : ""}" data-action="tab" data-v="list"><span>🧦</span>Mes ventes</button>
+      <button class="fab" data-action="new">+ Vente</button>
+      <button class="tab ${v === "race" || v === "recap" ? "on" : ""}" data-action="tab" data-v="race"><span>🏁</span>La course</button>
+    </div></nav>${S.paySheet ? viewPaySheet() : ""}`;
+  renderStatus();
+  if (v === "list") renderResults();
+  animateGauges();
+}
+function renderStatus() {
+  const el = $("#status"); if (!el) return;
+  const n = Object.keys(S.pending).length;
+  if (n) el.innerHTML = `<button class="pill warn" data-action="sync">⏳ ${n}</button>`;
+  else if (S.sync === "off") el.innerHTML = `<button class="pill warn" data-action="sync">📵</button>`;
+  else el.innerHTML = "";
+}
+/* Les jauges partent de leur valeur « avant » puis se remplissent (effet animé) */
+function animateGauges() {
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.querySelectorAll("[data-to]").forEach(el => { el.style.width = el.dataset.to; })));
+}
+
+/* ---------- connexion ---------- */
+function viewLogin() {
+  return `<div class="login">
+    <div class="logo">🦘</div>
+    <h1>${esc(CONFIG.PATROUILLE)}</h1>
+    <p style="text-align:center;margin:0 0 22px;font-size:18px">${esc(CONFIG.OPERATION)} 🧦</p>
+    <form data-form="login" class="card">
+      <label class="f" style="margin-top:0">Code secret de la patrouille 🤫</label>
+      <input type="password" id="code" autocomplete="current-password" autocapitalize="off" autocorrect="off" placeholder="${DEMO ? "demo" : "Demande-le à ton CP"}">
+      ${S.loginErr ? `<div class="err">${esc(S.loginErr)}</div>` : ""}
+      <button class="btn" type="submit">C'est parti ! 🚀</button>
+    </form>
+  </div>`;
+}
+function viewWho() {
+  const names = [...new Set([...CONFIG.SCOUTS, ...sellers()])].sort((a, b) => a.localeCompare(b, "fr"));
+  return `<div class="login">
+    <div class="logo">👋</div>
+    <h1 style="font-size:28px">Qui es-tu, jeune kangourou ?</h1>
+    ${names.length ? `<div class="chips" style="justify-content:center;margin:22px 0 10px">
+      ${names.map(n => `<button class="chip ${n === S.me ? "on" : ""}" data-action="pickMe" data-n="${esc(n)}">${esc(n)}</button>`).join("")}
+    </div><p class="muted" style="text-align:center">ou</p>` : ""}
+    <form data-form="me" class="card">
+      <label class="f" style="margin-top:0">Ton prénom</label>
+      <input type="text" id="me" autocomplete="given-name" placeholder="Prénom">
+      <button class="btn" type="submit">C'est moi ! 🦘</button>
+    </form>
+    ${S.me ? `<button class="btn ghost" data-action="tab" data-v="list">Annuler</button>` : ""}
+    <button class="btn ghost small" data-action="logout">Changer de code secret</button>
+  </div>`;
+}
+
+/* ---------- ma progression (jauge vers le minimum puis vers le niveau suivant) ---------- */
+function gaugeHTML(pBefore, pAfter) {
+  const L = levelOf(pAfter), next = NIVEAUX[L + 1];
+  if (pAfter < MIN) {
+    return `<div class="gauge"><div class="fl" style="width:${pBefore / MIN * 100}%" data-to="${pAfter / MIN * 100}%"></div></div>
+      <div class="gtxt">Plus que <b>${MIN - pAfter}</b> paire${MIN - pAfter > 1 ? "s" : ""} pour le minimum de ${MIN} ! 💪</div>`;
+  }
+  const lo = NIVEAUX[L][0], hi = next ? next[0] : pAfter;
+  const pct = p => next ? Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100)) : 100;
+  return `<div class="gauge gold"><div class="fl" style="width:${pBefore < lo ? 0 : pct(pBefore)}%" data-to="${pct(pAfter)}%"></div></div>
+    <div class="gtxt ok">Minimum validé ✅ <b>+${pAfter - MIN}</b> au-dessus !${next ? ` Prochain niveau : ${next[2]} ${esc(next[1])} à ${next[0]}` : " Niveau max atteint, respect 🙇"}</div>`;
+}
+function viewMe() {
+  const st = statsAll(), me = st[S.me] || { p: 0 }, L = NIVEAUX[levelOf(me.p)];
+  const rk = ranking(st), pos = rk.findIndex(r => r.name === S.me) + 1;
+  return `<div class="card me">
+    <div class="lvl">
+      <div class="av">${L[2]}</div>
+      <div class="grow"><div class="lt">Ton niveau${rk.length > 1 && me.p ? ` · ${pos === 1 ? "🥇 1er" : pos + "e"} sur ${rk.length}` : ""}</div><div class="ln">${esc(L[1])}</div></div>
+      <div class="pp"><b>${me.p}</b><span>paire${me.p > 1 ? "s" : ""}</span></div>
+    </div>
+    ${gaugeHTML(me.p, me.p)}
+  </div>`;
+}
+
+/* ---------- mes ventes ---------- */
+function filtered() {
+  let list = orders();
+  if (S.scope === "mine") list = list.filter(o => o.seller === S.me);
+  if (S.filter === "unpaid") list = list.filter(o => !isPaid(o));
+  if (S.filter === "undelivered") list = list.filter(o => !o.delivered)
+    .sort((a, b) => (a.address || "~").localeCompare(b.address || "~", "fr", { numeric: true }));
+  const q = norm(S.search.trim());
+  if (q) list = list.filter(o => norm([o.customer, o.address, o.phone, o.seller, o.note, ...(o.lines || []).map(l => l.ref + " " + l.nom)].join(" ")).includes(q));
+  return list;
+}
+function viewList() {
+  const all = orders(), mine = all.filter(o => o.seller === S.me);
+  return `${viewMe()}
+    <div class="seg">
+      <button class="${S.scope === "mine" ? "on" : ""}" data-action="scope" data-v="mine">Mes ventes (${mine.length})</button>
+      <button class="${S.scope === "all" ? "on" : ""}" data-action="scope" data-v="all">Toute la patrouille (${all.length})</button>
+    </div>
+    <input type="search" id="search" placeholder="🔎 Un client, une rue…" value="${esc(S.search)}">
+    <div class="chips">
+      <button class="chip ${S.filter === "all" ? "on" : ""}" data-action="filter" data-v="all">Toutes</button>
+      <button class="chip ${S.filter === "unpaid" ? "on" : ""}" data-action="filter" data-v="unpaid">💸 Pas payées</button>
+      <button class="chip ${S.filter === "undelivered" ? "on" : ""}" data-action="filter" data-v="undelivered">📦 À livrer</button>
+    </div>
+    <div id="results"></div>`;
+}
+function renderResults() {
+  const el = $("#results"); if (!el) return;
+  const list = filtered();
+  if (!list.length) {
+    el.innerHTML = S.scope === "mine" && !orders().some(o => o.seller === S.me)
+      ? `<div class="empty"><span class="e">🧦😴</span>${pick(EMPTY_LINES)}<br>Appuie sur <b>+ Vente</b> dès qu'un voisin dit oui !</div>`
+      : `<div class="empty"><span class="e">🤷</span>Rien par ici.</div>`;
+    return;
+  }
+  const p = list.reduce((s, o) => s + pairs(o), 0), t = list.reduce((s, o) => s + Number(o.total || 0), 0),
+        due = list.filter(o => !isPaid(o)).reduce((s, o) => s + Number(o.total || 0), 0);
+  el.innerHTML = `
+    <div class="summary"><span><b>${list.length}</b> client${list.length > 1 ? "s" : ""}</span>·<span><b>${p}</b> paire${p > 1 ? "s" : ""}</span>·<span><b>${eur(t)}</b></span>${due ? `·<span>à encaisser <b>${eur(due)}</b></span>` : ""}</div>
+    ${list.map(o => `
+      <div class="card order" data-action="edit" data-id="${esc(o.id)}">
+        <div class="row"><div class="name grow">${esc(o.customer || o.address || "Client")}</div><div class="amt">${eur(o.total)}</div></div>
+        <div class="muted small">${esc([o.customer ? o.address : "", o.phone].filter(Boolean).join(" · "))}</div>
+        <div class="small" style="margin-top:4px">🧦 ${esc((o.lines || []).map(l => (l.qte > 1 ? l.qte + "× " : "") + l.nom + " " + l.taille).join(", "))}</div>
+        ${o.note ? `<div class="small muted" style="margin-top:4px">📝 ${esc(o.note)}</div>` : ""}
+        <div class="badges">
+          <button class="badge ${isPaid(o) ? "yes" : "no"}" data-action="payBadge" data-id="${esc(o.id)}">${isPaid(o) ? (o.pay_method === "virement" ? "📱 Virement ✓" : "💶 Payé ✓") : "💸 Pas payé"}</button>
+          <button class="badge ${o.delivered ? "yes" : "nd"}" data-action="toggleDelivered" data-id="${esc(o.id)}">${o.delivered ? "📦 Livré ✓" : "📦 À livrer"}</button>
+          ${S.scope === "all" ? `<span class="badge who">${esc(o.seller)}</span>` : ""}
+          ${o._pending ? `<span class="pend">⏳ en attente de réseau</span>` : ""}
+        </div>
+      </div>`).join("")}`;
+}
+function viewPaySheet() {
+  const o = orders().find(x => x.id === S.paySheet); if (!o) return "";
+  return `<div class="sheet-bg" data-action="closeSheet"><div class="sheet">
+    <b class="t">${esc(o.customer || o.address)} · ${eur(o.total)}</b>
+    <p class="muted" style="margin:0 0 12px">Il a payé comment ?</p>
+    <div class="opts">
+      <button class="opt ${o.pay_method === "cash" ? "on" : ""}" data-action="setPay" data-id="${esc(o.id)}" data-v="cash"><span class="ic">💶</span>Cash</button>
+      <button class="opt ${o.pay_method === "virement" ? "on" : ""}" data-action="setPay" data-id="${esc(o.id)}" data-v="virement"><span class="ic">📱</span>Virement / Payconiq</button>
+      <button class="opt ${!o.pay_method ? "on no" : ""}" data-action="setPay" data-id="${esc(o.id)}" data-v=""><span class="ic">⏳</span>Pas encore payé</button>
+    </div>
+    <button class="btn ghost" data-action="closeSheet">Fermer</button>
+  </div></div>`;
+}
+
+/* ---------- la course ---------- */
+function viewRace() {
+  const st = statsAll(), rk = ranking(st), me = st[S.me] || { p: 0 };
+  const team = rk.reduce((s, r) => s + r.p, 0), goal = MIN * CONFIG.NB_SCOUTS;
+  const scale = Math.max(MIN * 1.5, ...rk.map(r => r.p * 1.12));
+  const atMin = rk.filter(r => r.p >= MIN).length;
+  const medal = i => ["🥇", "🥈", "🥉"][i] || (i + 1) + ".";
+  return `
+    <h2>🏁 La course des Kangourous</h2>
+    <div class="card team">
+      <div class="row"><b class="grow" style="font-size:18px">Toute la patrouille</b><b style="font-size:24px">${team}<span class="muted" style="font-size:16px"> / ${goal}</span></b></div>
+      <div class="gauge ${team >= goal ? "gold" : ""}"><div class="fl" style="width:0%" data-to="${Math.min(100, team / goal * 100)}%"></div></div>
+      <div class="gtxt">${team >= goal ? "Objectif de la patrouille explosé 🎉 On continue !" : `Encore <b>${goal - team}</b> paires pour l'objectif de la patrouille`} · ${atMin}/${CONFIG.NB_SCOUTS} kangourous certifiés ✅</div>
+    </div>
+    <div class="card">
+      ${rk.map((r, i) => { const L = NIVEAUX[levelOf(r.p)];
+        return `<div class="racer ${r.name === S.me ? "mine" : ""}">
+          <div class="rh"><span class="nm">${medal(i)} ${esc(r.name)}${r.kingToday ? ' <span class="crown" title="Kangourou du jour">👑</span>' : ""}</span>
+            <span class="tt">${L[2]} ${esc(L[1])}</span><span class="n">${r.p}</span></div>
+          <div class="track ${r.p >= MIN ? "ok" : ""}">
+            <div class="fl" style="width:${Math.min(100, r.p / scale * 100)}%"></div>
+            <div class="flag" style="left:${MIN / scale * 100}%">🏁</div>
+            <div class="roo" style="left:${Math.max(4, Math.min(96, r.p / scale * 100))}%">🦘</div>
+          </div></div>`; }).join("")}
+      <p class="muted small" style="margin:12px 0 0">🏁 = minimum de ${MIN} paires. Après le drapeau, la course continue !</p>
+    </div>
+    <h3>🏆 Tes trophées</h3>
+    <div class="trophies">${TROPHEES.map(t => { const ok = t.ok(me);
+      return `<div class="tro ${ok ? "" : "off"}" title="${esc(t.d)}"><span class="e">${t.e}</span><span class="t">${esc(t.t)}</span></div>`; }).join("")}</div>
+    <p class="muted small" style="margin:8px 2px 0">${TROPHEES.filter(t => !t.ok(me)).slice(0, 2).map(t => `${t.e} ${esc(t.d)}`).join(" · ") || "Tous les trophées ! Légende absolue 🙇"}</p>
+    <h3>🎚️ Les niveaux</h3>
+    <div class="card small">${NIVEAUX.map(n => `<div class="row" style="padding:3px 0;${me.p >= n[0] ? "" : "opacity:.45"}"><span style="width:28px;font-size:20px">${n[2]}</span><span class="grow">${esc(n[1])}</span><b>${n[0]}</b></div>`).join("")}</div>
+    <button class="btn sec" data-action="tab" data-v="recap">📋 Récap & commande groupée (CP)</button>`;
+}
+
+/* ---------- vente : étape 1, le catalogue (1 tap = 1 paire) ---------- */
+function cartCount(ref, cat, taille) {
+  return S.draft.lines.filter(l => l.ref === ref && l.cat === cat && (!taille || l.taille === taille)).reduce((s, l) => s + l.qte, 0);
+}
+function barSum() {
+  const n = pairs(S.draft);
+  return `<b>${n ? plural(n, "paire") + " 🧦" : "Panier vide"}</b><span>${n ? eur(calcTotal(S.draft.lines)) : "Touche une pointure 👇"}</span>`;
+}
+function bar(label, action, disabled) {
+  return `<div class="bar"><div class="bar-in">
+    <div class="sum" id="barsum">${barSum()}</div>
+    <button class="go" id="bargo" data-action="${action}" ${disabled ? "disabled" : ""}>${label}</button>
+  </div></div>`;
+}
+function viewCatalog() {
+  const isNew = !orders().some(o => o.id === S.draft.id);
+  return header(`<button class="hbtn" data-action="cancelDraft" aria-label="Annuler">✕</button>`,
+      isNew ? "Nouvelle vente" : "Modifier la vente", "Étape 1/2 · Quelles chaussettes ?")
+    + `<main class="wrap">
+      <div class="steps"><span class="on"></span><span></span></div>
+      <input type="search" id="csearch" placeholder="🔎 Lapin, G84, rouge, collants…" value="${esc(S.csearch)}" autocomplete="off" style="margin-top:12px">
+      <div class="scrollx" id="cats">${CATALOGUE.map((c, i) => `<button class="chip ${!S.csearch && S.cat === i ? "on" : ""}" data-action="cat" data-i="${i}">${esc(c.court)}</button>`).join("")}</div>
+      <div id="items"></div>
+    </main>` + bar("Suivant →", "toCheckout", !pairs(S.draft));
+}
+function itemHTML(c, it) {
+  const sizes = it[3] || c.tailles, ref = it[0], n = cartCount(ref, c.cat);
+  const inCart = S.draft.lines.filter(l => l.ref === ref && l.cat === c.cat);
+  return `<div class="item ${n ? "has" : ""}">
+    <div class="t"><span class="dot" style="background:${colorOf(it[2])}">${n ? "" : ""}</span>
+      <div class="grow"><div class="nm">${esc(it[1])}</div><div class="sub">${esc(it[2])} · ${esc(ref)} · <span class="pr">${eur(c.prix)}</span></div></div></div>
+    <div class="sz">${sizes.map(s => { const k = cartCount(ref, c.cat, s);
+      return `<button class="${k ? "on" : ""}" data-action="add" data-c="${catIndex(c.cat)}" data-r="${esc(ref)}" data-s="${esc(s)}">${esc(s)}${k ? `<i>${k}</i>` : ""}</button>`; }).join("")}</div>
+    ${inCart.length ? `<div class="incart">Dans le panier : ${inCart.map(l => `${l.qte}× ${esc(l.taille)} <button class="minus" data-action="sub" data-c="${catIndex(c.cat)}" data-r="${esc(ref)}" data-s="${esc(l.taille)}">− 1</button>`).join(" ")}</div>` : ""}
+  </div>`;
+}
+function renderItems() {
+  const el = $("#items"); if (!el) return;
+  const q = norm(S.csearch.trim());
+  if (q) {
+    const words = q.split(/\s+/), hits = [];
+    CATALOGUE.forEach(c => c.items.forEach(it => {
+      const hay = norm([it[0], it[1], it[2], c.cat, c.court, ...(it[3] || c.tailles)].join(" "));
+      if (words.every(w => hay.includes(w))) hits.push([c, it]);
+    }));
+    el.innerHTML = hits.length ? hits.map(([c, it], i) => (i === 0 || hits[i - 1][0] !== c ? `<div class="catname">${esc(c.cat)}<span>${eur(c.prix)}</span></div>` : "") + itemHTML(c, it)).join("")
+      : `<div class="empty"><span class="e">🕵️</span>Rien trouvé pour « ${esc(S.csearch)} ».<br><span class="small">Essaie la référence du poster (ex. G84) ou une couleur.</span></div>`;
+  } else {
+    const c = CATALOGUE[S.cat];
+    el.innerHTML = `<div class="catname">${esc(c.cat)}<span>${eur(c.prix)}</span></div>` + c.items.map(it => itemHTML(c, it)).join("");
+  }
+  const sum = $("#barsum"), go = $("#bargo");
+  if (sum) sum.innerHTML = barSum();
+  if (go) go.disabled = !pairs(S.draft);
+}
+
+/* ---------- vente : étape 2, client et paiement ---------- */
+function recentStreets() {
+  const mine = orders().filter(o => o.seller === S.me && o.address).map(o => street(o.address)).filter(s => s.length > 2);
+  return [...new Set(mine)].slice(0, 4);
+}
+function viewCheckout() {
+  const d = S.draft, isNew = !orders().some(o => o.id === d.id), streets = recentStreets();
+  return header(`<button class="hbtn" data-action="toCatalog" aria-label="Retour">←</button>`,
+      isNew ? "Nouvelle vente" : "Modifier la vente", "Étape 2/2 · Client et paiement")
+    + `<main class="wrap">
+      <div class="steps"><span class="on"></span><span class="on"></span></div>
+      ${!isNew && d.seller !== S.me ? `<p class="muted">Vente de <b>${esc(d.seller)}</b></p>` : ""}
+      <div class="card">
+        ${d.lines.map((l, i) => `
+          <div class="line">
+            <span class="dot" style="background:${colorOf(l.coloris)};width:26px;height:26px"></span>
+            <div class="grow"><div><b>${esc(l.nom)}</b> <span class="muted small">${esc(l.coloris)}</span></div>
+              <div class="small muted">Taille <b style="color:var(--ink)">${esc(l.taille)}</b> · ${eur(l.prix)}</div></div>
+            <div class="stepper"><button data-action="qte" data-i="${i}" data-d="-1">−</button><span>${l.qte}</span><button data-action="qte" data-i="${i}" data-d="1">+</button></div>
+          </div>`).join("")}
+        <div class="total"><span>${plural(pairs(d), "paire")}</span><span>${eur(calcTotal(d.lines))}</span></div>
+        <button class="btn sec" data-action="toCatalog">+ Ajouter d'autres chaussettes</button>
+      </div>
+
+      <div class="card">
+        <label class="f" style="margin-top:0">🙋 Nom du client</label>
+        <input type="text" data-field="customer" value="${esc(d.customer)}" placeholder="Ex. Mme Lambert" autocapitalize="words" enterkeyhint="next">
+        <label class="f">🏠 Adresse</label>
+        ${streets.length ? `<div class="chips" style="margin-top:0">${streets.map(s => `<button class="chip" data-action="street" data-s="${esc(s)}">📍 ${esc(s)}</button>`).join("")}</div>` : ""}
+        <input type="text" id="addr" data-field="address" value="${esc(d.address)}" placeholder="Rue et numéro" autocapitalize="words" enterkeyhint="next">
+        <label class="f">📱 GSM <span class="muted" style="font-weight:400">(pour lui envoyer le récap)</span></label>
+        <input type="tel" data-field="phone" value="${esc(d.phone)}" placeholder="04…" enterkeyhint="done">
+      </div>
+
+      <div class="card">
+        <b style="font-size:18px">💰 Paiement · ${eur(calcTotal(d.lines))}</b>
+        <div class="opts" style="margin-top:10px">
+          <button class="opt ${d.pay_method === "cash" ? "on" : ""}" data-action="dPay" data-v="cash"><span class="ic">💶</span>Payé maintenant en cash</button>
+          <button class="opt ${d.pay_method === "virement" ? "on" : ""}" data-action="dPay" data-v="virement"><span class="ic">📱</span>Payé par virement / Payconiq</button>
+          <button class="opt ${!d.pay_method ? "on no" : ""}" data-action="dPay" data-v=""><span class="ic">⏳</span>Paiera plus tard</button>
+        </div>
+        ${CONFIG.IBAN ? `<div class="iban">Virement : <b>${esc(CONFIG.IBAN)}</b>${CONFIG.BENEFICIAIRE ? `<br>${esc(CONFIG.BENEFICIAIRE)}` : ""}<br>Communication : <b>Chaussettes ${esc(d.customer || d.address || "")}</b></div>` : ""}
+        ${!isNew ? `<div class="toggle" style="margin-top:8px"><span>📦 Chaussettes livrées</span><button class="sw ${d.delivered ? "on" : ""}" data-action="dDelivered" aria-label="Livré"></button></div>` : ""}
+        <label class="f">📝 Remarque</label>
+        <textarea data-field="note" placeholder="Ex. : livrer après 18h, sonner au 2e…">${esc(d.note)}</textarea>
+      </div>
+      ${!isNew ? `<button class="btn danger" data-action="deleteDraft">🗑️ Supprimer cette vente</button>` : ""}
+    </main>` + bar(isNew ? "Vendu ! 🎉" : "Enregistrer ✓", "saveDraft", false);
+}
+
+/* ---------- après la vente : célébration ---------- */
+function intlPhone(p) {
+  let d = (p || "").replace(/[^\d+]/g, "");
+  if (d.startsWith("+")) return d.slice(1);
+  if (d.startsWith("00")) return d.slice(2);
+  if (d.startsWith("0")) return "32" + d.slice(1);
+  return d;
+}
+function recapMessage(o) {
+  const lines = (o.lines || []).map(l => `• ${l.qte}× ${l.nom} (${l.coloris}) – taille ${l.taille}`).join("\n");
+  let pay = isPaid(o) ? "Total : " + eur(o.total) + " — payé, merci !" : "Total : " + eur(o.total) + " — à payer à la livraison.";
+  if (!isPaid(o) && CONFIG.IBAN) pay += `\nOu par virement : ${CONFIG.IBAN}${CONFIG.BENEFICIAIRE ? " (" + CONFIG.BENEFICIAIRE + ")" : ""}, communication « Chaussettes ${o.customer || o.address || ""} ».`;
+  return `Bonjour${o.customer ? " " + o.customer : ""} ! Merci pour votre commande de chaussettes Pom de Pin à la patrouille des ${CONFIG.PATROUILLE.replace(/^les\s+/i, "")} 🦘🧦\n${lines}\n${pay}\nOn vous les apporte dès qu'on les reçoit.\n${o.seller}`;
+}
+function viewDone() {
+  const o = orders().find(x => x.id === S.done);
+  if (!o) { S.done = null; return ""; }
+  const c = S.cele || { before: 0, after: 0, newT: [], passed: [], lvlUp: false };
+  const msg = encodeURIComponent(recapMessage(o)), tel = intlPhone(o.phone);
+  let celes = "";
+  if (c.before < MIN && c.after >= MIN) celes += `<div class="cele ye">🎉 MINIMUM DE ${MIN} PAIRES VALIDÉ ! 🎉<small>Maintenant on explose le compteur 🚀</small></div>`;
+  else if (c.lvlUp) celes += `<div class="cele bl">⬆️ Niveau débloqué : ${NIVEAUX[levelOf(c.after)][2]} ${esc(NIVEAUX[levelOf(c.after)][1])}</div>`;
+  if ((c.caught || []).length) celes += `<div class="cele pk">🤜🤛 Tu rattrapes ${esc(c.caught.join(", "))} ! Encore une paire pour passer devant 😏</div>`;
+  if (c.passed.length) celes += `<div class="cele pk">😎 Tu passes devant ${esc(c.passed.join(", "))} !</div>`;
+  c.newT.forEach(t => { celes += `<div class="cele gr">${t.e} Trophée « ${esc(t.t)} »<small>${esc(t.d)}</small></div>`; });
+  return mainHeader() + `<main class="wrap">
+    <div class="done">
+      <span class="roo">🦘</span>
+      <div class="boom">${c.boom || "VENDU !"}</div>
+      <div style="font-size:17px">${esc(o.customer || o.address || "Client")} · ${plural(pairs(o), "paire")} · <b>${eur(o.total)}</b></div>
+      <div class="muted" style="margin-top:2px">${isPaid(o) ? (o.pay_method === "cash" ? "💶 Payé en cash" : "📱 Payé par virement") : "⏳ Paiera plus tard"}</div>
+    </div>
+    ${celes}
+    <div class="card me">
+      <div class="row"><b class="grow" style="font-size:17px">${NIVEAUX[levelOf(c.after)][2]} ${esc(NIVEAUX[levelOf(c.after)][1])}</b><b style="font-size:24px">${c.before} → ${c.after}</b></div>
+      ${gaugeHTML(c.before, c.after)}
+    </div>
+    ${o.phone ? `
+      <div class="btns">
+        <a class="btn wa" href="https://wa.me/${tel}?text=${msg}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn sec" href="sms:${esc(o.phone.replace(/[^\d+]/g, ""))}?&body=${msg}">✉️ SMS</a>
+      </div><p class="muted small" style="text-align:center;margin:6px 0 0">Envoie le récap au client 👆</p>` : ""}
+    <button class="btn ye big" data-action="new">🦘 Vente suivante !</button>
+    <button class="btn ghost" data-action="tab" data-v="race">Voir la course 🏁</button>
+  </main>`;
+}
+
+/* ---------- récap pour le CP ---------- */
+function groupedOrder(list) {
+  const m = new Map();
+  for (const o of list) for (const l of o.lines || []) {
+    const k = l.ref + "|" + l.taille + "|" + l.prix;
+    const g = m.get(k) || { ...l, qte: 0 }; g.qte += Number(l.qte) || 0; m.set(k, g);
+  }
+  return [...m.values()].sort((a, b) => catIndex(a.cat) - catIndex(b.cat) || a.ref.localeCompare(b.ref) || sizeIndex(a.taille) - sizeIndex(b.taille));
+}
+function bySeller(list) {
+  const m = new Map();
+  for (const o of list) {
+    const s = m.get(o.seller) || { seller: o.seller, n: 0, p: 0, t: 0, cash: 0, vir: 0 };
+    const t = Number(o.total || 0);
+    s.n++; s.p += pairs(o); s.t += t;
+    if (o.pay_method === "cash") s.cash += t; else if (o.pay_method === "virement") s.vir += t;
+    m.set(o.seller, s);
+  }
+  return [...m.values()].sort((a, b) => b.p - a.p);
+}
+function viewRecap() {
+  const list = orders();
+  const back = `<button class="btn ghost" data-action="tab" data-v="race" style="text-align:left;padding-left:2px">← La course</button>`;
+  if (!list.length) return back + `<div class="empty"><span class="e">📋</span>Le récap apparaîtra dès la première vente.</div>`;
+  const g = groupedOrder(list), sel = bySeller(list);
+  const P = list.reduce((s, o) => s + pairs(o), 0), T = list.reduce((s, o) => s + Number(o.total || 0), 0),
+        paid = list.filter(isPaid).reduce((s, o) => s + Number(o.total || 0), 0),
+        toDeliver = list.filter(o => !o.delivered).length;
+  let lastCat = null;
+  const rows = g.map(l => {
+    const head = l.cat !== lastCat ? `<tr class="cat"><td colspan="4">${esc(l.cat)} · ${eur(l.prix)}</td></tr>` : ""; lastCat = l.cat;
+    return head + `<tr><td>${esc(l.ref)}</td><td>${esc(l.nom)}<div class="small muted">${esc(l.coloris)}</div></td><td class="n">${esc(l.taille)}</td><td class="n"><b>${l.qte}</b></td></tr>`;
+  }).join("");
+  const unpaid = list.filter(o => !isPaid(o));
+  return back + `
+    <h2 style="margin-top:4px">📋 Récap de l'opération</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${P}<span class="muted" style="font-size:15px"> / ${MIN * CONFIG.NB_SCOUTS}</span></div><div class="l">paires vendues</div></div>
+      <div class="kpi"><div class="v">${list.length}</div><div class="l">clients · ${toDeliver} à livrer</div></div>
+      <div class="kpi"><div class="v">${eur(T)}</div><div class="l">montant total</div></div>
+      <div class="kpi"><div class="v">${eur(paid)}</div><div class="l">encaissé · reste ${eur(T - paid)}</div></div>
+    </div>
+
+    <h3>🧾 Commande groupée Pom de Pin</h3>
+    <div class="card" style="padding:8px 10px">
+      <table><thead><tr><th>Réf.</th><th>Modèle</th><th class="n">Taille</th><th class="n">Qté</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="3">Total · ${eur(T)}</td><td class="n">${P}</td></tr></tfoot></table>
+    </div>
+    <div class="btns">
+      <button class="btn sec" data-action="copyOrder">📋 Copier</button>
+      <button class="btn sec" data-action="csvOrder">📊 Excel</button>
+    </div>
+
+    <h3>💶 Argent par scout</h3>
+    <div class="card" style="padding:8px 10px">
+      <table><thead><tr><th>Scout</th><th class="n">Paires</th><th class="n">Cash à remettre</th><th class="n">Pas payé</th></tr></thead>
+      <tbody>${sel.map(s => `<tr><td><b>${esc(s.seller)}</b><div class="small muted">${plural(s.n, "client")} · ${eur(s.t)}</div></td><td class="n">${s.p}</td><td class="n">${eur(s.cash)}</td><td class="n">${s.t - s.cash - s.vir > 0.001 ? eur(s.t - s.cash - s.vir) : "✓"}</td></tr>`).join("")}</tbody></table>
+    </div>
+
+    <h3>💸 Pas encore payé (${unpaid.length})</h3>
+    ${unpaid.length ? `<div class="card" style="padding:8px 10px"><table><tbody>${unpaid.map(o => `
+      <tr><td><b>${esc(o.customer || o.address)}</b><div class="small muted">${esc(o.seller)}${o.phone ? ` · <a href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}">${esc(o.phone)}</a>` : ""}</div></td><td class="n">${eur(o.total)}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="muted">Tout est payé 🎉</p>`}
+
+    <h3>📦 À la réception des chaussettes</h3>
+    <button class="btn sec" data-action="printBags">🖨️ Imprimer les étiquettes de sachets</button>
+    <p class="muted small" style="margin:8px 2px 0">Une étiquette par client (adresse, contenu, montant à encaisser), triées par scout puis par rue.</p>
+    <button class="btn sec" data-action="csvAll">📊 Excel de toutes les ventes</button>
+    <p class="muted small" style="text-align:center;margin-top:16px">${S.lastSync ? "Mis à jour à " + S.lastSync.toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" }) : ""}</p>`;
+}
+
+/* =====================================================================
+   Exports et impression
+   ===================================================================== */
+function download(name, rows) {
+  const csv = "﻿" + rows.map(r => r.map(c => { const s = String(c ?? ""); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const num = n => (Number(n) || 0).toFixed(2).replace(".", ",");
+const today = () => new Date().toISOString().slice(0, 10);
+function printBags() {
+  const list = orders().slice().sort((a, b) => a.seller.localeCompare(b.seller, "fr") || (a.address || "~").localeCompare(b.address || "~", "fr", { numeric: true }));
+  $("#print").innerHTML = `<p class="ptitle">${esc(CONFIG.PATROUILLE)} · sachets à préparer (${list.length})</p><div class="bags">` + list.map(o => `
+    <div class="bag">
+      <h4>${esc(o.customer || o.address || "—")}</h4>
+      <div>${esc(o.customer ? (o.address || "") : "")}${o.phone ? (o.customer && o.address ? " · " : "") + esc(o.phone) : ""}</div>
+      <div style="color:#555">Scout : ${esc(o.seller)}</div>
+      <ul>${(o.lines || []).map(l => `<li><b>${l.qte}×</b> ${esc(l.nom)} – ${esc(l.coloris)} – <b>${esc(l.taille)}</b> <span style="color:#777">(${esc(l.ref)})</span></li>`).join("")}</ul>
+      <div class="due">${isPaid(o) ? "PAYÉ ✓ (" + eur(o.total) + ")" : "À ENCAISSER : " + eur(o.total)}</div>
+      ${o.note ? `<div style="color:#555;margin-top:3px">📝 ${esc(o.note)}</div>` : ""}
+    </div>`).join("") + `</div>`;
+  window.print();
+}
+
+/* =====================================================================
+   Actions
+   ===================================================================== */
+function newDraft() {
+  return { id: uuid(), seller: S.me, customer: "", address: "", phone: "", note: "", lines: [], pay_method: null, delivered: false, created_at: new Date().toISOString(), step: 1 };
+}
+const A = {
+  tab: d => { S.view = d.v; S.draft = null; S.done = null; persistDraft(); render(); scrollTo(0, 0); },
+  who: () => { S.view = "who"; render(); },
+  sound: () => { S.sound = !S.sound; save("cs.sound", S.sound); const y = scrollY; render(); scrollTo(0, y); if (S.sound) snd("pop"); },
+  pickMe: d => { S.me = d.n; save("cs.me", S.me); S.view = "list"; render(); },
+  logout: () => logout(),
+  sync: () => sync(),
+  scope: d => { S.scope = d.v; render(); },
+  filter: d => { S.filter = d.v; render(); },
+  new: () => { S.done = null; S.cele = null; S.draft = newDraft(); S.csearch = ""; S.cat = 0; persistDraft(); render(); scrollTo(0, 0); },
+  edit: d => {
+    const o = orders().find(x => x.id === d.id); if (!o) return;
+    if (o.seller !== S.me && !confirm(`Cette vente est à ${o.seller}. La modifier quand même ?`)) return;
+    S.draft = { ...clean(o), step: 2 }; S.draft.lines = S.draft.lines || []; persistDraft(); render(); scrollTo(0, 0);
+  },
+  payBadge: d => { S.paySheet = d.id; render(); },
+  closeSheet: (d, e) => { if (e.target.dataset.action === "closeSheet") { S.paySheet = null; render(); } },
+  setPay: d => { const o = orders().find(x => x.id === d.id); if (o) commit({ ...clean(o), pay_method: d.v || null }); S.paySheet = null; render();
+    if (d.v) { snd("pop"); toast("💰 Ka-ching !"); } else toast("Marqué pas payé"); },
+  toggleDelivered: d => { const o = orders().find(x => x.id === d.id); if (!o) return; commit({ ...clean(o), delivered: !o.delivered }); render(); if (!o.delivered) { snd("pop"); toast("📦 Livré !"); } },
+  cat: d => { S.cat = +d.i; S.csearch = ""; const s = $("#csearch"); if (s) s.value = "";
+    document.querySelectorAll("#cats .chip").forEach((b, i) => b.classList.toggle("on", i === S.cat)); renderItems(); scrollTo(0, 0); },
+  add: (d, e) => {
+    const c = CATALOGUE[+d.c], it = c.items.find(x => x[0] === d.r);
+    const ex = S.draft.lines.find(l => l.ref === it[0] && l.cat === c.cat && l.taille === d.s);
+    if (ex) ex.qte++; else S.draft.lines.push({ cat: c.cat, ref: it[0], nom: it[1], coloris: it[2], taille: d.s, qte: 1, prix: c.prix });
+    persistDraft(); buzz(); snd("pop"); plusOne(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); renderItems();
+  },
+  sub: d => {
+    const c = CATALOGUE[+d.c], i = S.draft.lines.findIndex(l => l.ref === d.r && l.cat === c.cat && l.taille === d.s);
+    if (i < 0) return; if (--S.draft.lines[i].qte <= 0) S.draft.lines.splice(i, 1);
+    persistDraft(); renderItems();
+  },
+  toCheckout: () => { if (!pairs(S.draft)) return; S.draft.step = 2; persistDraft(); render(); scrollTo(0, 0); },
+  toCatalog: () => { S.draft.step = 1; S.csearch = ""; persistDraft(); render(); scrollTo(0, 0); },
+  qte: d => { const l = S.draft.lines[+d.i]; l.qte += +d.d;
+    if (l.qte <= 0) { if (!confirm(`Retirer ${l.nom} ${l.taille} ?`)) { l.qte = 1; return; } S.draft.lines.splice(+d.i, 1); }
+    persistDraft(); if (!S.draft.lines.length) S.draft.step = 1; const y = scrollY; render(); scrollTo(0, y); },
+  street: d => { const el = $("#addr"); S.draft.address = d.s + " "; el.value = S.draft.address; persistDraft(); el.focus(); el.setSelectionRange(el.value.length, el.value.length); },
+  dPay: d => { S.draft.pay_method = d.v || null; persistDraft(); const y = scrollY; render(); scrollTo(0, y); },
+  dDelivered: () => { S.draft.delivered = !S.draft.delivered; persistDraft(); const y = scrollY; render(); scrollTo(0, y); },
+  saveDraft: () => {
+    const d = S.draft;
+    d.customer = (d.customer || "").trim(); d.address = (d.address || "").trim(); d.phone = (d.phone || "").trim();
+    if (!d.customer && !d.address) return toast("Il faut au moins un nom ou une adresse 🙃");
+    if (!pairs(d)) return toast("Le panier est vide 🧦");
+    const isNew = !orders().some(o => o.id === d.id);
+    const before = statsAll(), rkBefore = ranking(before);
+    const { step, ...o } = d;
+    commit(o);
+    S.draft = null; persistDraft();
+    if (!isNew) { toast("Vente modifiée ✓"); render(); scrollTo(0, 0); return; }
+    const after = statsAll(), b = before[S.me] || { p: 0 }, a = after[S.me];
+    const newT = TROPHEES.filter(t => !t.ok(b) && t.ok(a));
+    const passed = rkBefore.filter(r => r.name !== S.me && r.p >= b.p && r.p < a.p).map(r => r.name);
+    const caught = rkBefore.filter(r => r.name !== S.me && r.p > b.p && r.p === a.p).map(r => r.name);
+    const lvlUp = levelOf(a.p) > levelOf(b.p), crossed = b.p < MIN && a.p >= MIN;
+    S.cele = { before: b.p, after: a.p, newT, passed, caught, lvlUp, boom: crossed ? "CERTIFIÉ !" : pick(BOOMS) };
+    S.done = o.id; render(); scrollTo(0, 0);
+    const big = crossed || lvlUp || newT.length || passed.length || caught.length;
+    snd("boing"); if (big) setTimeout(() => snd("fanfare"), 350);
+    buzz(big ? [30, 60, 30, 60, 80] : 40);
+    confetti(big ? 140 : 60);
+  },
+  cancelDraft: () => {
+    const isNew = !orders().some(o => o.id === S.draft.id);
+    if (isNew && pairs(S.draft) && !confirm("Abandonner cette vente ?")) return;
+    S.draft = null; persistDraft(); render();
+  },
+  deleteDraft: () => {
+    if (!confirm("Supprimer la vente de " + (S.draft.customer || S.draft.address || "ce client") + " ?")) return;
+    removeOrder(S.draft.id); S.draft = null; persistDraft(); render(); toast("Vente supprimée 🗑️");
+  },
+  copyOrder: async () => {
+    const g = groupedOrder(orders());
+    const txt = "Commande Pom de Pin — " + CONFIG.PATROUILLE + "\n\n" + g.map(l => `${l.ref}  ${l.nom} (${l.coloris})  taille ${l.taille}  × ${l.qte}`).join("\n")
+      + "\n\nTotal : " + g.reduce((s, l) => s + l.qte, 0) + " paires";
+    try { await navigator.clipboard.writeText(txt); toast("Commande copiée ✓"); }
+    catch { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); toast("Commande copiée ✓"); }
+  },
+  csvOrder: () => {
+    const g = groupedOrder(orders());
+    download(`commande-groupee-${today()}.csv`, [["Catégorie", "Référence", "Modèle", "Coloris", "Taille", "Quantité", "Prix unitaire", "Total"],
+      ...g.map(l => [l.cat, l.ref, l.nom, l.coloris, l.taille, l.qte, num(l.prix), num(l.qte * l.prix)])]);
+  },
+  csvAll: () => {
+    const rows = [["Date", "Scout", "Client", "Adresse", "GSM", "Catégorie", "Référence", "Modèle", "Coloris", "Taille", "Quantité", "Prix unitaire", "Total ligne", "Total client", "Paiement", "Livré", "Remarque"]];
+    for (const o of orders().slice().reverse()) for (const l of o.lines || [])
+      rows.push([(o.created_at || "").slice(0, 10), o.seller, o.customer, o.address, o.phone, l.cat, l.ref, l.nom, l.coloris, l.taille, l.qte, num(l.prix), num(l.qte * l.prix), num(o.total),
+        o.pay_method === "cash" ? "cash" : o.pay_method === "virement" ? "virement" : "pas payé", o.delivered ? "oui" : "non", o.note]);
+    download(`ventes-chaussettes-${today()}.csv`, rows);
+  },
+  printBags: () => printBags(),
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]"); if (!el) return;
+  const f = A[el.dataset.action]; if (!f) return;
+  if (el.tagName !== "A") e.preventDefault();
+  f(el.dataset, e);
+});
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.field && S.draft) { S.draft[el.dataset.field] = el.value; persistDraft(); }
+  if (el.id === "search") { S.search = el.value; renderResults(); }
+  if (el.id === "csearch") { S.csearch = el.value;
+    document.querySelectorAll("#cats .chip").forEach((b, i) => b.classList.toggle("on", !S.csearch && i === S.cat)); renderItems(); }
+});
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target.dataset.form;
+  if (f === "login") {
+    const code = $("#code").value.trim(); if (!code) return;
+    const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Vérification… 🔍";
+    try {
+      const ok = await rpc("sales_check", { p_code: code });
+      if (!ok) { S.loginErr = "Raté ! Ce n'est pas le bon code 🙈"; render(); return; }
+      S.code = code; save("cs.code", code); S.loginErr = ""; render(); sync();
+    } catch (err) { S.loginErr = "Pas de réseau… réessaie dans un coin avec de la 4G 📶"; render(); }
+  }
+  if (f === "me") {
+    const n = $("#me").value.trim(); if (!n) return;
+    S.me = n.charAt(0).toUpperCase() + n.slice(1); save("cs.me", S.me); S.view = "list"; render(); confetti(40); snd("boing");
+  }
+});
+
+/* L'app s'ouvre même sans réseau une fois installée */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+render();
+if (S.code) sync();
+if (S.draft && S.code && S.me) toast("Vente en cours récupérée 👍");
+</script>
+</body>
+</html>
