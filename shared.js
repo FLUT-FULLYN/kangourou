@@ -12,6 +12,8 @@ const CONFIG = {
   SCOUTS: ["Appaloosa", "Kotia", "Martin", "Gaspard", "Alice", "Louise", "Timo", "Hyla"],  // Appaloosa = CP
   IBAN: "",                  // ex. "BE12 3456 7890 1234" → affiché pour les virements
   BENEFICIAIRE: "",          // ex. "Unité scoute de …"
+  UNITE: "Scouts de Sprimont",      // mentions légales de la boutique
+  RESPONSABLE: "Félix Luthers",
   BOUTIQUE: true,            // affiche le bouton « Partager ma boutique » dans l'app
 };
 /* Sans URL : mode démo (données gardées sur ce téléphone uniquement, code « demo »). */

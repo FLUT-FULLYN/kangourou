@@ -111,7 +111,8 @@ textarea{min-height:60px;resize:vertical}
 .done h2{font-size:30px;color:var(--or);text-shadow:2px 2px 0 rgba(42,26,14,.15);margin:6px 0}
 .pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
 .pick .chip{font-size:17px;padding:10px 18px;box-shadow:var(--sh);border-color:var(--ink)}
-footer{max-width:720px;margin:24px auto 0;padding:0 14px;text-align:center;font-size:13px;color:var(--mut)}
+footer{max-width:720px;margin:24px auto 0;padding:0 14px 120px;text-align:center;font-size:13px;line-height:1.55;color:var(--mut)}
+footer b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;font-weight:600;z-index:40;max-width:90vw;pointer-events:none}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti i,.confetti b{position:absolute;top:-30px;animation:fall linear forwards}
@@ -205,7 +206,13 @@ function header(left) {
     ${S.view === "shop" ? `<button class="cartbtn" data-action="toCart" aria-label="Panier">🧺${n ? `<i>${n}</i>` : ""}</button>` : ""}
   </div></header>`;
 }
-const footer = () => `<footer>Chaussettes et photos © Pom de Pin · vente organisée par la patrouille des ${esc(CONFIG.PATROUILLE.replace(/^les\s+/i, ""))}, au profit de ses activités scoutes.</footer>`;
+const footer = () => `<footer>
+  <b>Mentions légales</b><br>
+  Vente organisée par les ${esc(CONFIG.UNITE)}, patrouille des ${esc(CONFIG.PATROUILLE.replace(/^les\s+/i, ""))}, au profit de ses activités scoutes.<br>
+  Responsable : ${esc(CONFIG.RESPONSABLE)}<br>
+  Chaussettes et photos © Pom de Pin, avec leur accord.<br>
+  Vos coordonnées servent uniquement à vous livrer et sont effacées après l'opération.
+</footer>`;
 function render() {
   const app = $("#app");
   if (S.view === "done") app.innerHTML = header() + viewDone() + footer();
