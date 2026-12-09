@@ -218,6 +218,7 @@ td{padding:8px 4px;border-bottom:1.5px dashed #e0d3c0;vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
 tr.cat td{background:var(--ye2);font-weight:600;font-size:14px}
 tfoot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink)}
+td.n,th.n{padding-left:6px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btns .btn{margin-top:10px;font-size:15px;padding:12px}
 
@@ -894,9 +895,10 @@ function viewRecap() {
     </div>
 
     <h3>💶 Argent par scout</h3>
-    <div class="card" style="padding:8px 10px">
-      <table><thead><tr><th>Scout</th><th class="n">Paires</th><th class="n">Bénéfice</th><th class="n">Cash à remettre</th><th class="n">Pas payé</th></tr></thead>
-      <tbody>${sel.map(s => `<tr><td><b>${esc(s.seller)}</b><div class="small muted">${plural(s.n, "client")} · ${eur(s.t)}</div></td><td class="n">${s.p}</td><td class="n"><b>${eur(s.p * (CONFIG.BENEFICE_PAR_PAIRE || 0))}</b></td><td class="n">${eur(s.cash)}</td><td class="n">${s.t - s.cash - s.vir > 0.001 ? eur(s.t - s.cash - s.vir) : "✓"}</td></tr>`).join("")}</tbody></table>
+    <div class="card" style="padding:8px 8px;font-size:14px">
+      <table><thead><tr><th>Scout</th><th class="n">Paires</th><th class="n">Bénéf.</th><th class="n">Cash</th><th class="n">À payer</th></tr></thead>
+      <tbody>${sel.map(s => `<tr><td><b>${esc(s.seller)}</b><div class="small muted">${plural(s.n, "client")} · ${eur(s.t)}</div></td><td class="n">${s.p}</td><td class="n"><b>${eur(s.p * (CONFIG.BENEFICE_PAR_PAIRE || 0))}</b></td><td class="n">${eur(s.cash)}</td><td class="n">${s.t - s.cash - s.vir > 0.001 ? eur(s.t - s.cash - s.vir) : "✓"}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Total</td><td class="n">${sel.reduce((a, s) => a + s.p, 0)}</td><td class="n">${eur(sel.reduce((a, s) => a + s.p, 0) * (CONFIG.BENEFICE_PAR_PAIRE || 0))}</td><td class="n">${eur(sel.reduce((a, s) => a + s.cash, 0))}</td><td class="n">${eur(sel.reduce((a, s) => a + s.t - s.cash - s.vir, 0))}</td></tr></tfoot></table>
     </div>
 
     <h3>💸 Pas encore payé (${unpaid.length})</h3>
