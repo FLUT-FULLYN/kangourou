@@ -399,6 +399,7 @@ function orders() {
 }
 const sellers = () => [...new Set(orders().map(o => o.seller).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
 const isPaid = o => !!o.pay_method;
+const isChef = () => (CONFIG.CHEFS || []).some(n => n.toLowerCase() === String(S.me || "").toLowerCase());
 const clean = o => { const { _pending, ...c } = o; return JSON.parse(JSON.stringify(c)); };
 
 /* Statistiques d'un scout (pour niveaux, trophées, course) */
@@ -670,7 +671,7 @@ function viewRace() {
     <p class="muted small" style="margin:8px 2px 0">${TROPHEES.filter(t => !t.ok(me)).slice(0, 2).map(t => `${t.e} ${esc(t.d)}`).join(" · ") || "Tous les trophées ! Légende absolue 🙇"}</p>
     <h3>🎚️ Les niveaux</h3>
     <div class="card small">${NIVEAUX.map(n => `<div class="row" style="padding:3px 0;${me.p >= n[0] ? "" : "opacity:.45"}"><span style="width:28px;font-size:20px">${n[2]}</span><span class="grow">${esc(n[1])}</span><b>${n[0]}</b></div>`).join("")}</div>
-    <button class="btn sec" data-action="tab" data-v="recap">📋 Récap & commande groupée (CP)</button>`;
+    ${isChef() ? `<button class="btn ye" data-action="tab" data-v="recap">👑 Espace CP : commande groupée & bénéfice</button>` : ""}`;
 }
 
 /* ---------- vente : étape 1, le catalogue (1 tap = 1 paire) ---------- */
@@ -849,6 +850,7 @@ function bySeller(list) {
 function viewRecap() {
   const list = orders();
   const back = `<button class="btn ghost" data-action="tab" data-v="race" style="text-align:left;padding-left:2px">${ICON_BACK} La course</button>`;
+  if (!isChef()) return back + `<div class="empty"><span class="e">🔒</span>Cet espace est réservé au CP.</div>`;
   if (!list.length) return back + `<div class="empty"><span class="e">📋</span>Le récap apparaîtra dès la première vente.</div>`;
   const g = groupedOrder(list), sel = bySeller(list);
   const P = list.reduce((s, o) => s + pairs(o), 0), T = list.reduce((s, o) => s + Number(o.total || 0), 0),
@@ -860,8 +862,15 @@ function viewRecap() {
     return head + `<tr><td>${esc(l.ref)}</td><td>${esc(l.nom)}<div class="small muted">${esc(l.coloris)}</div></td><td class="n">${esc(l.taille)}</td><td class="n"><b>${l.qte}</b></td></tr>`;
   }).join("");
   const unpaid = list.filter(o => !isPaid(o));
+  const BP = CONFIG.BENEFICE_PAR_PAIRE || 0, paidPairs = list.filter(isPaid).reduce((s, o) => s + pairs(o), 0), goalP = MIN * CONFIG.NB_SCOUTS;
   return back + `
-    <h2 style="margin-top:4px">📋 Récap de l'opération</h2>
+    <h2 style="margin-top:4px">👑 Espace CP</h2>
+    ${BP ? `<div class="card" style="background:linear-gradient(135deg,#d7f5e3,#fff3bf);text-align:center">
+      <div class="small" style="font-weight:600">💰 Bénéfice pour la patrouille</div>
+      <div style="font-size:44px;font-weight:600;line-height:1.1;margin:4px 0">${eur(P * BP)}</div>
+      <div class="small">${P} paire${P > 1 ? "s" : ""} × ${eur(BP)} · déjà encaissé : <b>${eur(paidPairs * BP)}</b></div>
+      <div class="small muted" style="margin-top:4px">À ${goalP} paires (objectif de la patrouille) : ${eur(goalP * BP)}</div>
+    </div>` : ""}
     <div class="kpis">
       <div class="kpi"><div class="v">${P}<span class="muted" style="font-size:15px"> / ${MIN * CONFIG.NB_SCOUTS}</span></div><div class="l">paires vendues</div></div>
       <div class="kpi"><div class="v">${list.length}</div><div class="l">clients · ${toDeliver} à livrer</div></div>

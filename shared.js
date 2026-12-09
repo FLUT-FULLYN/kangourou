@@ -14,6 +14,8 @@ const CONFIG = {
   BENEFICIAIRE: "",          // ex. "Unité scoute de …"
   UNITE: "Scouts de Sprimont",      // mentions légales de la boutique
   RESPONSABLE: "Félix Luthers",
+  CHEFS: ["Appaloosa", "Kotia"],   // seuls à voir l'espace CP : commande groupée et bénéfice
+  BENEFICE_PAR_PAIRE: 3,           // ce que la patrouille gagne par paire vendue (€)
   BOUTIQUE: true,            // affiche le bouton « Partager ma boutique » dans l'app
 };
 /* Sans URL : mode démo (données gardées sur ce téléphone uniquement, code « demo »). */
