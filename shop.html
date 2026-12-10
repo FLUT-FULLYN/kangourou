@@ -188,7 +188,7 @@ function demoRpc(fn, a) {           // même stockage que le mode démo de l'app
 
 /* ---------- état ---------- */
 const params = new URLSearchParams(location.search);
-const findScout = n => CONFIG.SCOUTS.find(s => norm(s) === norm(n)) || "";
+const findScout = n => CONFIG.SCOUTS.find(s => norm(s) === norm(bonNom(n))) || "";
 const SCOUT = (() => { const c = load("cs.code", ""), m = load("cs.me", ""); return c && m ? m : ""; })();
 const S = {
   seller: findScout(params.get("s") || "") || findScout(load("shop.seller", "")),

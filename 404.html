@@ -5,7 +5,7 @@
 <script>
 /* Rattrape les adresses abîmées (ex. /kangourou/kotia/&alias=…) et renvoie vers la bonne boutique */
 (function () {
-  var known = ["appaloosa","kotia","martin","gaspard","alice","louise","timo","hyla","boutique"];
+  var known = ["appaloosa","kotiya","kotia","gaspard","timo","alice","hyla","juliette","martin","boutique"];
   var parts = location.pathname.toLowerCase().split("/").filter(Boolean);
   var i = parts.indexOf("kangourou"), seg = i >= 0 ? (parts[i + 1] || "") : (parts[0] || "");
   seg = seg.split("&")[0].split("?")[0];

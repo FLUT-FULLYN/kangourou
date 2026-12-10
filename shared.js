@@ -9,12 +9,12 @@ const CONFIG = {
   OPERATION: "Opération chaussettes",
   MIN_PAR_SCOUT: 20,         // minimum de paires par scout (le challenge)
   NB_SCOUTS: 8,              // pour l'objectif de la patrouille (8 × 20 = 160)
-  SCOUTS: ["Appaloosa", "Kotia", "Martin", "Gaspard", "Alice", "Louise", "Timo", "Hyla"],  // Appaloosa = CP
+  SCOUTS: ["Appaloosa", "Kotiya", "Gaspard", "Timo", "Alice", "Hyla", "Juliette", "Martin"],  // Appaloosa = CP
   IBAN: "",                  // ex. "BE12 3456 7890 1234" → affiché pour les virements
   BENEFICIAIRE: "",          // ex. "Unité scoute de …"
   UNITE: "Scouts de Sprimont",      // mentions légales de la boutique
   RESPONSABLE: "Félix Luthers",
-  CHEFS: ["Appaloosa", "Kotia"],   // seuls à voir l'espace CP : commande groupée et bénéfice
+  CHEFS: ["Appaloosa", "Kotiya"],   // seuls à voir l'espace CP : commande groupée et bénéfice
   BENEFICE_PAR_PAIRE: 3,           // ce que la patrouille gagne par paire vendue (€)
   BOUTIQUE: true,            // affiche le bouton « Partager ma boutique » dans l'app
 };
@@ -131,3 +131,7 @@ const shopLink = name => {
 /* Icônes (dessinées, pour ne pas dépendre des flèches de la police) */
 const ICON_BACK = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_NEXT = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* Anciennes orthographes → bonnes (pour les téléphones déjà connectés et les vieux liens) */
+const RENOMMAGES = { kotia: "Kotiya" };
+const bonNom = n => RENOMMAGES[String(n || "").toLowerCase()] || n;

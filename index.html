@@ -384,7 +384,7 @@ function demoRpc(fn, a) {
    ===================================================================== */
 const S = {
   code: load("cs.code", ""),
-  me: load("cs.me", ""),
+  me: bonNom(load("cs.me", "")),
   server: load("cs.cache", []),
   pending: load("cs.pending", {}),
   draft: load("cs.draft", null),
